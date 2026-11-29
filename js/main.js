@@ -352,10 +352,10 @@ function initAdminDashboard() {
         <td>${item.court}</td>
         <td>${item.datetime}</td>
         <td>${item.trainer}</td>
-        <td class="status-cell">${item.status}</td>
+        <td><span class="status-badge status-pending">${item.status}</span></td>
         <td>
-          <button type="button" class="btn-confirm">Підтвердити</button>
-          <button type="button" class="btn-cancel">Скасувати</button>
+          <button type="button" class="btn-primary-purple btn-sm btn-confirm">Підтвердити</button>
+          <button type="button" class="btn-danger btn-sm btn-cancel">Скасувати</button>
         </td>
       `;
       bookingsBody.appendChild(row);
@@ -374,10 +374,10 @@ function initAdminDashboard() {
         <td>${item.email}</td>
         <td>${item.wishes}</td>
         <td>—</td>
-        <td class="status-cell">${item.status}</td>
+        <td><span class="status-badge status-pending">${item.status}</span></td>
         <td>
-          <button type="button" class="btn-confirm">Підтвердити</button>
-          <button type="button" class="btn-cancel">Скасувати</button>
+          <button type="button" class="btn-primary-purple btn-sm btn-confirm">Підтвердити</button>
+          <button type="button" class="btn-danger btn-sm btn-cancel">Скасувати</button>
         </td>
       `;
       kidsBody.appendChild(row);
@@ -396,10 +396,10 @@ function initAdminDashboard() {
         <td>${item.email}</td>
         <td>${item.type}</td>
         <td>${item.callTime}</td>
-        <td class="status-cell">${item.status}</td>
+        <td><span class="status-badge status-pending">${item.status}</span></td>
         <td>
-          <button type="button" class="btn-confirm">Підтвердити</button>
-          <button type="button" class="btn-cancel">Скасувати</button>
+          <button type="button" class="btn-primary-purple btn-sm btn-confirm">Підтвердити</button>
+          <button type="button" class="btn-danger btn-sm btn-cancel">Скасувати</button>
         </td>
       `;
       subsBody.appendChild(row);
@@ -407,18 +407,20 @@ function initAdminDashboard() {
   }
 
   document.addEventListener('click', (event) => {
-    if (
-      event.target.classList.contains('btn-confirm') ||
-      event.target.classList.contains('btn-cancel')
-    ) {
-      const row = event.target.closest('tr');
-      if (row) {
-        const cells = row.querySelectorAll('td');
-        const statusCell = cells[cells.length - 2];
-        if (statusCell) {
-          statusCell.textContent = event.target.classList.contains('btn-confirm')
-            ? 'Підтверджено'
-            : 'Скасовано';
+    const btn = event.target.closest('button');
+    if (!btn || !btn.closest('.admin-table')) return;
+
+    const text = btn.textContent.trim();
+    if (text === 'Підтвердити' || text === 'Скасувати') {
+      const row = btn.closest('tr');
+      const badge = row?.querySelector('.status-badge');
+      if (badge) {
+        if (text === 'Підтвердити') {
+          badge.textContent = 'Підтверджено';
+          badge.className = 'status-badge status-confirmed';
+        } else {
+          badge.textContent = 'Скасовано';
+          badge.className = 'status-badge status-cancelled';
         }
       }
     }
