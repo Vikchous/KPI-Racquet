@@ -318,14 +318,14 @@
         <p style="text-align: center; margin-top: 20px; color: #555555; font-size: 14px;">© 2026 Київський тенісний клуб "Racquet". Всі права захищені.</p>
     </footer>
 
-    <!-- Модальні вікна бронювання -->
+<!-- Модальні вікна бронювання -->
     <!-- Крок 1 -->
-    <div id="booking-modal-step1" class="modal-window" novalidate>
+    <div id="booking-modal-step1" popover class="modal-window">
         <button type="button" class="modal-close-btn" popovertarget="booking-modal-step1" popovertargetaction="hide" aria-label="Закрити вікно">&times;</button>
 
         <h2>Оренда корту</h2>
 
-        <form class="booking-form">
+        <form id="booking-form-step1" class="booking-form" novalidate>
             <div class="form-step step-1">
                 <p>
                     <label for="fullname">ПІБ</label><br>
@@ -361,19 +361,19 @@
                 </p>
 
                 <p>
-                    <button type="sumbit" class="btn-next" popovertarget="booking-modal-step2" popovertargetaction="show">Далі</button>
+                    <button type="submit" class="btn-next">Далі</button>
                 </p>
             </div>
         </form>
     </div>
 
     <!-- Крок 2 -->
-    <div id="booking-modal-step2" class="modal-window" novalidate>
-        <button type="button" class="modal-close-btn" popovertarget="booking-modal-step1" popovertargetaction="hide" aria-label="Закрити вікно">&times;</button>
+    <div id="booking-modal-step2" popover class="modal-window">
+        <button type="button" class="modal-close-btn" popovertarget="booking-modal-step2" popovertargetaction="hide" aria-label="Закрити вікно">&times;</button>
 
         <h2>Оренда корту — Крок 2</h2>
 
-        <form class="booking-form">
+        <form id="booking-form-step2" class="booking-form" novalidate>
             <div class="form-step step-2">
                 <p>
                     <label for="booking-date">Оберіть день:</label><br>
@@ -400,7 +400,7 @@
 
                 <p>
                     <button type="button" class="btn-back" popovertarget="booking-modal-step2" popovertargetaction="hide">Назад</button>
-                    <button type="sumbit" class="btn-submit" popovertarget="booking-modal-step3" popovertargetaction="show">Підтвердити</button>
+                    <button type="submit" class="btn-submit">Підтвердити</button>
                 </p>
             </div>
         </form>
@@ -408,14 +408,14 @@
 
     <!-- Крок 3 (Успіх) -->
     <div id="booking-modal-step3" popover class="modal-window">
-        <button type="button" class="modal-close-btn" popovertarget="booking-modal-step1" popovertargetaction="hide" aria-label="Закрити вікно">&times;</button>
+        <button type="button" class="modal-close-btn" popovertarget="booking-modal-step3" popovertargetaction="hide" aria-label="Закрити вікно">&times;</button>
 
         <h2>Оренда корту</h2>
 
         <div class="form-step step-3-success">
             <p class="success-message">Дякую! Ми вам перезвонимо для підтвердження броні!</p>
             <p>
-                <button type="button" class="btn-success" popovertarget="booking-modal-step1" popovertargetaction="hide">Супер!</button>
+                <button type="button" class="btn-success" popovertarget="booking-modal-step3" popovertargetaction="hide">Супер!</button>
             </p>
         </div>
     </div>
@@ -426,7 +426,7 @@
 
         <h2>Оформлення абонементу</h2>
 
-        <form class="subscription-form">
+        <form id="subscription-form" class="subscription-form" novalidate>
             <div class="form-step step-1">
                 <p class="modal-subtitle">Залиште заявку, і ми передзвонимо для вибору картки членства</p>
 
@@ -463,7 +463,7 @@
                 </p>
 
                 <p>
-                    <button type="button" class="btn-submit" popovertarget="subscription-modal-step2" popovertargetaction="show">Оформити заявку</button>
+                    <button type="submit" class="btn-submit">Оформити заявку</button>
                 </p>
             </div>
         </form>
@@ -471,14 +471,14 @@
 
     <!-- Успішне оформлення абонементу -->
     <div id="subscription-modal-step2" popover class="modal-window subscription-modal-window">
-        <button type="button" class="modal-close-btn" popovertarget="subscription-modal-step1" popovertargetaction="hide" aria-label="Закрити вікно">&times;</button>
+        <button type="button" class="modal-close-btn" popovertarget="subscription-modal-step2" popovertargetaction="hide" aria-label="Закрити вікно">&times;</button>
 
         <h2>Оформлення абонементу</h2>
 
         <div class="form-step step-2-success">
             <p class="success-message">Дякую! Ми вам передзвонимо щодо деталей абонементу!</p>
             <p>
-                <button type="button" class="btn-success" popovertarget="subscription-modal-step1" popovertargetaction="hide">Супер!</button>
+                <button type="button" class="btn-success" popovertarget="subscription-modal-step2" popovertargetaction="hide">Супер!</button>
             </p>
         </div>
     </div>
