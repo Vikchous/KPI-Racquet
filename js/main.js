@@ -234,6 +234,8 @@ function initFormsValidation() {
         console.log('=== Дані форми «Оренда корту» ===');
         console.table(fullBookingData);
 
+        const formattedBookingDate = fullBookingData.booking_date.split('-').reverse().join('.');
+
         saveRequestToStorage('racquet_bookings', {
           id: '#' + (103 + (JSON.parse(localStorage.getItem('racquet_bookings'))?.length || 0)),
           client: fullBookingData.fullname,
@@ -244,7 +246,7 @@ function initFormsValidation() {
               : fullBookingData.court_type === 'grass'
               ? 'Трава'
               : 'Хард',
-          datetime: `${fullBookingData.booking_date}, ${fullBookingData.booking_time}`,
+          datetime: `${formattedBookingDate}, ${fullBookingData.booking_time}`,
           trainer: fullBookingData.need_trainer ? 'Так' : 'Ні',
           status: 'Очікує',
         });
@@ -340,22 +342,35 @@ function initFormsValidation() {
  * Вивід заявок у таблицях адмін-панелі (admin_dashboard.html)
  */
 function initAdminDashboard() {
+  const formatDateTime = (dt) => {
+    if (!dt) return '';
+    return dt.replace(/(\d{4})-(\d{2})-(\d{2})/, '$3.$2.$1');
+  };
+
+  const getStatusClass = (status) => {
+    if (status === 'Підтверджено') return 'status-confirmed';
+    if (status === 'Скасовано') return 'status-cancelled';
+    return 'status-pending';
+  };
+
   const bookingsBody = document.getElementById('bookings-table-body');
   if (bookingsBody) {
     const bookings = JSON.parse(localStorage.getItem('racquet_bookings')) || [];
     bookings.forEach((item) => {
       const row = document.createElement('tr');
+      row.dataset.storageKey = 'racquet_bookings';
+      row.dataset.itemId = item.id;
       row.innerHTML = `
         <td>${item.id}</td>
         <td>${item.client}</td>
         <td>${item.phone}</td>
         <td>${item.court}</td>
-        <td>${item.datetime}</td>
+        <td>${formatDateTime(item.datetime)}</td>
         <td>${item.trainer}</td>
-        <td><span class="status-badge status-pending">${item.status}</span></td>
+        <td><span class="status-badge ${getStatusClass(item.status)}">${item.status}</span></td>
         <td>
-          <button type="button" class="btn-primary-purple btn-sm btn-confirm">Підтвердити</button>
-          <button type="button" class="btn-danger btn-sm btn-cancel">Скасувати</button>
+          <button type="button" class="btn-primary-purple btn-sm">Підтвердити</button>
+          <button type="button" class="btn-danger btn-sm">Скасувати</button>
         </td>
       `;
       bookingsBody.appendChild(row);
@@ -367,6 +382,8 @@ function initAdminDashboard() {
     const kidsRequests = JSON.parse(localStorage.getItem('racquet_kids')) || [];
     kidsRequests.forEach((item) => {
       const row = document.createElement('tr');
+      row.dataset.storageKey = 'racquet_kids';
+      row.dataset.itemId = item.id;
       row.innerHTML = `
         <td>${item.id}</td>
         <td>${item.parent}</td>
@@ -374,10 +391,10 @@ function initAdminDashboard() {
         <td>${item.email}</td>
         <td>${item.wishes}</td>
         <td>—</td>
-        <td><span class="status-badge status-pending">${item.status}</span></td>
+        <td><span class="status-badge ${getStatusClass(item.status)}">${item.status}</span></td>
         <td>
-          <button type="button" class="btn-primary-purple btn-sm btn-confirm">Підтвердити</button>
-          <button type="button" class="btn-danger btn-sm btn-cancel">Скасувати</button>
+          <button type="button" class="btn-primary-purple btn-sm">Підтвердити</button>
+          <button type="button" class="btn-danger btn-sm">Скасувати</button>
         </td>
       `;
       kidsBody.appendChild(row);
@@ -389,6 +406,8 @@ function initAdminDashboard() {
     const subs = JSON.parse(localStorage.getItem('racquet_subscriptions')) || [];
     subs.forEach((item) => {
       const row = document.createElement('tr');
+      row.dataset.storageKey = 'racquet_subscriptions';
+      row.dataset.itemId = item.id;
       row.innerHTML = `
         <td>${item.id}</td>
         <td>${item.client}</td>
@@ -396,10 +415,10 @@ function initAdminDashboard() {
         <td>${item.email}</td>
         <td>${item.type}</td>
         <td>${item.callTime}</td>
-        <td><span class="status-badge status-pending">${item.status}</span></td>
+        <td><span class="status-badge ${getStatusClass(item.status)}">${item.status}</span></td>
         <td>
-          <button type="button" class="btn-primary-purple btn-sm btn-confirm">Підтвердити</button>
-          <button type="button" class="btn-danger btn-sm btn-cancel">Скасувати</button>
+          <button type="button" class="btn-primary-purple btn-sm">Підтвердити</button>
+          <button type="button" class="btn-danger btn-sm">Скасувати</button>
         </td>
       `;
       subsBody.appendChild(row);
@@ -414,14 +433,24 @@ function initAdminDashboard() {
     if (text === 'Підтвердити' || text === 'Скасувати') {
       const row = btn.closest('tr');
       const badge = row?.querySelector('.status-badge');
+      const newStatus = text === 'Підтвердити' ? 'Підтверджено' : 'Скасовано';
+
       if (badge) {
-        if (text === 'Підтвердити') {
-          badge.textContent = 'Підтверджено';
-          badge.className = 'status-badge status-confirmed';
-        } else {
-          badge.textContent = 'Скасовано';
-          badge.className = 'status-badge status-cancelled';
-        }
+        badge.textContent = newStatus;
+        badge.className =
+          text === 'Підтвердити'
+            ? 'status-badge status-confirmed'
+            : 'status-badge status-cancelled';
+      }
+
+      // Зберігаємо оновлений статус у localStorage, щоб він не зникав після F5
+      const { storageKey, itemId } = row.dataset;
+      if (storageKey && itemId) {
+        const list = JSON.parse(localStorage.getItem(storageKey)) || [];
+        const updatedList = list.map((entry) =>
+          entry.id === itemId ? { ...entry, status: newStatus } : entry
+        );
+        localStorage.setItem(storageKey, JSON.stringify(updatedList));
       }
     }
   });
