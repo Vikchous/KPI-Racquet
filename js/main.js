@@ -128,7 +128,7 @@ function initRulesTabs() {
 }
 
 /**
- * Валідація форм та збереження заявок у LocalStorage
+ * Валідація форм, блокування зайнятого часу та збереження заявок у LocalStorage
  */
 function initFormsValidation() {
   function saveRequestToStorage(storageKey, requestObject) {
@@ -187,6 +187,15 @@ function initFormsValidation() {
       }
     }
 
+    const dateInput = form.querySelector('input[type="date"][required]');
+    if (dateInput) {
+      clearError(dateInput);
+      if (!dateInput.value) {
+        showError(dateInput, 'Оберіть дату бронювання');
+        isValid = false;
+      }
+    }
+
     const selects = form.querySelectorAll('select[required]');
     selects.forEach((select) => {
       clearError(select);
@@ -213,6 +222,68 @@ function initFormsValidation() {
   const bookingForm2 = document.getElementById('booking-form-step2');
 
   if (bookingForm1 && bookingForm2) {
+    const courtSelect = bookingForm1.querySelector('select[name="court_type"]');
+    const dateInput = bookingForm1.querySelector('input[name="booking_date"]');
+    const timeSelect = bookingForm1.querySelector('select[name="booking_time"]');
+
+    const courtLabelMap = {
+      clay: 'Ґрунт',
+      grass: 'Трава',
+      hard: 'Хард',
+    };
+
+    function updateAvailableTimeSlots() {
+      if (!timeSelect) return;
+
+      const selectedDateRaw = dateInput ? dateInput.value : '';
+      const selectedDateFormatted = selectedDateRaw
+        ? selectedDateRaw.split('-').reverse().join('.')
+        : '';
+      const selectedCourtLabel = courtSelect ? courtLabelMap[courtSelect.value] : '';
+
+      const existingBookings = JSON.parse(localStorage.getItem('racquet_bookings')) || [];
+
+      const bookedTimes = existingBookings
+        .filter((item) => {
+          if (item.status === 'Скасовано') return false;
+          if (!selectedDateFormatted) return false;
+          const matchesDate = item.datetime && item.datetime.startsWith(selectedDateFormatted);
+          const matchesCourt = !selectedCourtLabel || item.court === selectedCourtLabel;
+          return matchesDate && matchesCourt;
+        })
+        .map((item) => {
+          const parts = item.datetime.split(', ');
+          return parts[1] ? parts[1].trim() : '';
+        });
+
+      Array.from(timeSelect.options).forEach((option) => {
+        if (!option.value) return;
+        const isTaken = bookedTimes.includes(option.value);
+        option.hidden = isTaken;
+        option.disabled = isTaken;
+      });
+
+      if (bookedTimes.includes(timeSelect.value)) {
+        timeSelect.value = '';
+      }
+    }
+
+    if (dateInput) {
+      dateInput.addEventListener('change', updateAvailableTimeSlots);
+    }
+    if (courtSelect) {
+      courtSelect.addEventListener('change', updateAvailableTimeSlots);
+    }
+
+    // Миттєве оновлення доступних годин, якщо бронь скасували в сусідній вкладці адмінки
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'racquet_bookings') {
+        updateAvailableTimeSlots();
+      }
+    });
+
+    updateAvailableTimeSlots();
+
     bookingForm1.addEventListener('submit', (event) => {
       event.preventDefault();
       if (validateCommonFields(bookingForm1)) {
@@ -240,12 +311,7 @@ function initFormsValidation() {
           id: '#' + (103 + (JSON.parse(localStorage.getItem('racquet_bookings'))?.length || 0)),
           client: fullBookingData.fullname,
           phone: fullBookingData.phone,
-          court:
-            fullBookingData.court_type === 'clay'
-              ? 'Ґрунт'
-              : fullBookingData.court_type === 'grass'
-              ? 'Трава'
-              : 'Хард',
+          court: courtLabelMap[fullBookingData.court_type] || 'Хард',
           datetime: `${formattedBookingDate}, ${fullBookingData.booking_time}`,
           trainer: fullBookingData.need_trainer ? 'Так' : 'Ні',
           status: 'Очікує',
@@ -253,6 +319,7 @@ function initFormsValidation() {
 
         bookingForm1.reset();
         bookingForm2.reset();
+        updateAvailableTimeSlots();
 
         document.getElementById('booking-modal-step2').hidePopover();
         document.getElementById('booking-modal-step1').hidePopover();
@@ -340,6 +407,7 @@ function initFormsValidation() {
 
 /**
  * Вивід заявок у таблицях адмін-панелі (admin_dashboard.html)
+ * із сортуванням від новіших до старіших та згортанням довгих списків
  */
 function initAdminDashboard() {
   const formatDateTime = (dt) => {
@@ -353,14 +421,62 @@ function initAdminDashboard() {
     return 'status-pending';
   };
 
+  // Допоміжна функція: додає заявки на початок таблиці (від новіших до старіших)
+  // та створює кнопку «Показати всі / Згорнути», якщо рядків більше за maxVisible
+  function renderSortedAndCollapsibleTable(tbody, items, storageKey, buildRowCells, maxVisible = 3) {
+    if (!tbody) return;
+
+    // Виводимо нові записи на початок таблиці (найновіший зверху)
+    items.forEach((item) => {
+      const row = document.createElement('tr');
+      row.dataset.storageKey = storageKey;
+      row.dataset.itemId = item.id;
+      row.innerHTML = buildRowCells(item);
+      tbody.prepend(row);
+    });
+
+    const allRows = Array.from(tbody.querySelectorAll('tr'));
+    if (allRows.length <= maxVisible) return;
+
+    let isCollapsed = true;
+
+    const applyVisibility = () => {
+      allRows.forEach((row, index) => {
+        row.style.display = isCollapsed && index >= maxVisible ? 'none' : '';
+      });
+    };
+
+    applyVisibility();
+
+    const tableWrapper = tbody.closest('.table-responsive');
+    if (tableWrapper) {
+      const toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'btn-secondary btn-sm table-toggle-btn';
+      toggleBtn.textContent = `Показати всі (${allRows.length})`;
+      toggleBtn.style.display = 'block';
+      toggleBtn.style.margin = '12px auto 0';
+
+      toggleBtn.addEventListener('click', () => {
+        isCollapsed = !isCollapsed;
+        applyVisibility();
+        toggleBtn.textContent = isCollapsed
+          ? `Показати всі (${allRows.length})`
+          : 'Згорнути';
+      });
+
+      tableWrapper.insertAdjacentElement('afterend', toggleBtn);
+    }
+  }
+
   const bookingsBody = document.getElementById('bookings-table-body');
   if (bookingsBody) {
     const bookings = JSON.parse(localStorage.getItem('racquet_bookings')) || [];
-    bookings.forEach((item) => {
-      const row = document.createElement('tr');
-      row.dataset.storageKey = 'racquet_bookings';
-      row.dataset.itemId = item.id;
-      row.innerHTML = `
+    renderSortedAndCollapsibleTable(
+      bookingsBody,
+      bookings,
+      'racquet_bookings',
+      (item) => `
         <td>${item.id}</td>
         <td>${item.client}</td>
         <td>${item.phone}</td>
@@ -372,19 +488,18 @@ function initAdminDashboard() {
           <button type="button" class="btn-primary-purple btn-sm">Підтвердити</button>
           <button type="button" class="btn-danger btn-sm">Скасувати</button>
         </td>
-      `;
-      bookingsBody.appendChild(row);
-    });
+      `
+    );
   }
 
   const kidsBody = document.getElementById('kids-table-body');
   if (kidsBody) {
     const kidsRequests = JSON.parse(localStorage.getItem('racquet_kids')) || [];
-    kidsRequests.forEach((item) => {
-      const row = document.createElement('tr');
-      row.dataset.storageKey = 'racquet_kids';
-      row.dataset.itemId = item.id;
-      row.innerHTML = `
+    renderSortedAndCollapsibleTable(
+      kidsBody,
+      kidsRequests,
+      'racquet_kids',
+      (item) => `
         <td>${item.id}</td>
         <td>${item.parent}</td>
         <td>${item.phone}</td>
@@ -396,19 +511,18 @@ function initAdminDashboard() {
           <button type="button" class="btn-primary-purple btn-sm">Підтвердити</button>
           <button type="button" class="btn-danger btn-sm">Скасувати</button>
         </td>
-      `;
-      kidsBody.appendChild(row);
-    });
+      `
+    );
   }
 
   const subsBody = document.getElementById('subscriptions-table-body');
   if (subsBody) {
     const subs = JSON.parse(localStorage.getItem('racquet_subscriptions')) || [];
-    subs.forEach((item) => {
-      const row = document.createElement('tr');
-      row.dataset.storageKey = 'racquet_subscriptions';
-      row.dataset.itemId = item.id;
-      row.innerHTML = `
+    renderSortedAndCollapsibleTable(
+      subsBody,
+      subs,
+      'racquet_subscriptions',
+      (item) => `
         <td>${item.id}</td>
         <td>${item.client}</td>
         <td>${item.phone}</td>
@@ -420,9 +534,8 @@ function initAdminDashboard() {
           <button type="button" class="btn-primary-purple btn-sm">Підтвердити</button>
           <button type="button" class="btn-danger btn-sm">Скасувати</button>
         </td>
-      `;
-      subsBody.appendChild(row);
-    });
+      `
+    );
   }
 
   document.addEventListener('click', (event) => {
@@ -443,7 +556,6 @@ function initAdminDashboard() {
             : 'status-badge status-cancelled';
       }
 
-      // Зберігаємо оновлений статус у localStorage, щоб він не зникав після F5
       const { storageKey, itemId } = row.dataset;
       if (storageKey && itemId) {
         const list = JSON.parse(localStorage.getItem(storageKey)) || [];
