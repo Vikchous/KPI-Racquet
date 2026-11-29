@@ -296,7 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3. Форма «Заняття у дитячій групі» (kids_tennis.html)
+  // 3. Форма «Заняття у дитячій групі» (kids_tennis.html)
     const kidsForm = document.getElementById('kids-tennis-form');
     if (kidsForm) {
         kidsForm.addEventListener('submit', (event) => {
@@ -317,7 +317,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
                 kidsForm.reset();
-                alert('Форма успішно надіслана!');
+
+                document.getElementById('kids-group-modal-step1').hidePopover();
+                const step2 = document.getElementById('kids-group-modal-step2');
+                step2.querySelector('.success-message').textContent =
+                    'Форма успішно надіслана! Дякую! Ми вам перезвонимо для підтвердження заявки і обговорення деталей!';
+                step2.showPopover();
             }
         });
     }
