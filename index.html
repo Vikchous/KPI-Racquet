@@ -320,7 +320,7 @@
 
     <!-- Модальні вікна бронювання -->
     <!-- Крок 1 -->
-    <div id="booking-modal-step1" popover class="modal-window">
+    <div id="booking-modal-step1" class="modal-window" novalidate>
         <button type="button" class="modal-close-btn" popovertarget="booking-modal-step1" popovertargetaction="hide" aria-label="Закрити вікно">&times;</button>
 
         <h2>Оренда корту</h2>
@@ -361,14 +361,14 @@
                 </p>
 
                 <p>
-                    <button type="button" class="btn-next" popovertarget="booking-modal-step2" popovertargetaction="show">Далі</button>
+                    <button type="sumbit" class="btn-next" popovertarget="booking-modal-step2" popovertargetaction="show">Далі</button>
                 </p>
             </div>
         </form>
     </div>
 
     <!-- Крок 2 -->
-    <div id="booking-modal-step2" popover class="modal-window">
+    <div id="booking-modal-step2" class="modal-window" novalidate>
         <button type="button" class="modal-close-btn" popovertarget="booking-modal-step1" popovertargetaction="hide" aria-label="Закрити вікно">&times;</button>
 
         <h2>Оренда корту — Крок 2</h2>
@@ -400,7 +400,7 @@
 
                 <p>
                     <button type="button" class="btn-back" popovertarget="booking-modal-step2" popovertargetaction="hide">Назад</button>
-                    <button type="button" class="btn-submit" popovertarget="booking-modal-step3" popovertargetaction="show">Підтвердити</button>
+                    <button type="sumbit" class="btn-submit" popovertarget="booking-modal-step3" popovertargetaction="show">Підтвердити</button>
                 </p>
             </div>
         </form>
