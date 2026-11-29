@@ -201,15 +201,13 @@
 
  
 
-    <!-- Форма введення даних (вертикальна колонка в HTML) -->
-    <div id="kids-group-modal-step1" class="modal-window kids-group-modal-window" novalidate>
-        
-      
+   <!-- Форма введення даних (вертикальна колонка в HTML) -->
+    <div id="kids-group-modal-step1" popover class="modal-window kids-group-modal-window">
         <button type="button" class="modal-close-btn" popovertarget="kids-group-modal-step1" popovertargetaction="hide" aria-label="Закрити вікно">&times;</button>
 
         <h2>Заняття у дитячій групі</h2>
 
-        <form class="kids-group-form">
+        <form id="kids-tennis-form" class="kids-group-form" novalidate>
             <div class="form-step step-1">
                 <p class="modal-subtitle">Заповніть анкету і ми вам передзвонимо протягом дня</p>
 
@@ -230,11 +228,11 @@
 
                 <p>
                     <label for="kids-wishes">Додаткові побажання</label><br>
-                    <input type="text" id="kids-wishes" name="wishes" placeholder="Вік дитини, зручні дні тощо">
+                    <input type="text" id="kids-wishes" name="wishes" placeholder="Вік дитини, зручні дні тощо" required>
                 </p>
 
                 <p>
-                    <button type="sumbit" class="btn-submit" popovertarget="kids-group-modal-step2" popovertargetaction="show">
+                    <button type="submit" class="btn-submit">
                         Надіслати
                     </button>
                 </p>
@@ -243,17 +241,15 @@
     </div>
 
     <!-- Повідомлення про успішний запис -->
-    <div id="kids-group-modal-step2" class="modal-window kids-group-modal-window" novalidate>
-        
-        <!-- Текстовий хрестик &times; -->
-        <button type="button" class="modal-close-btn" popovertarget="kids-group-modal-step1" popovertargetaction="hide" aria-label="Закрити вікно">&times;</button>
+    <div id="kids-group-modal-step2" popover class="modal-window kids-group-modal-window">
+        <button type="button" class="modal-close-btn" popovertarget="kids-group-modal-step2" popovertargetaction="hide" aria-label="Закрити вікно">&times;</button>
 
         <h2>Заняття у дитячій групі</h2>
 
         <div class="form-step step-2-success">
             <p class="success-message">Дякую! Ми вам перезвонимо для підтвердження заявки і обговорення деталей!</p>
             <p>
-                <button type="button" class="btn-success" popovertarget="kids-group-modal-step1" popovertargetaction="hide">
+                <button type="button" class="btn-success" popovertarget="kids-group-modal-step2" popovertargetaction="hide">
                     Супер!
                 </button>
             </p>
