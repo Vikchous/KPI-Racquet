@@ -3,13 +3,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initFooterDate();
   initAccordionMore();
   initRulesTabs();
+  initFormsValidation();
+  initAdminDashboard();
 });
 
 /**
- * Маніпуляція елементами:
- * 1) Додаємо тінь на картки тренерів (.trainer-card) і бульбашки запитань у «Дитячому тенісі».
- * 2) Розміщуємо заголовок «Поширені питання» по центру.
- * 3) Додаємо новий елемент <p> із графіком роботи клубу у кінець <main>.
+ * Маніпуляція елементами
  */
 function initElementsManipulation() {
   const cardsWithShadow = document.querySelectorAll(
@@ -76,7 +75,7 @@ function initFooterDate() {
 }
 
 /**
- * Кнопка «Показати більше» / «Приховати» (акордеон) на about.html
+ * Кнопка «Показати більше» / «Приховати» на about.html
  */
 function initAccordionMore() {
   const toggleBtn = document.getElementById('toggle-more-btn');
@@ -128,202 +127,300 @@ function initRulesTabs() {
   });
 }
 
-// ==========================================
-// ВАЛИДАЦИЯ ФОРМ И СОХРАНЕНИЕ В LOCALSTORAGE
-// ==========================================
-document.addEventListener('DOMContentLoaded', () => {
-    function saveRequestToStorage(storageKey, requestObject) {
-        const existing = JSON.parse(localStorage.getItem(storageKey)) || [];
-        existing.push(requestObject);
-        localStorage.setItem(storageKey, JSON.stringify(existing));
+/**
+ * Валідація форм та збереження заявок у LocalStorage
+ */
+function initFormsValidation() {
+  function saveRequestToStorage(storageKey, requestObject) {
+    const existing = JSON.parse(localStorage.getItem(storageKey)) || [];
+    existing.push(requestObject);
+    localStorage.setItem(storageKey, JSON.stringify(existing));
+  }
+
+  function showError(input, message) {
+    clearError(input);
+    input.classList.add('input-error');
+    const errorSpan = document.createElement('span');
+    errorSpan.className = 'error-text';
+    errorSpan.textContent = message;
+    errorSpan.style.color = '#d93025';
+    errorSpan.style.fontSize = '13px';
+    errorSpan.style.display = 'block';
+    errorSpan.style.marginTop = '4px';
+    input.parentElement.appendChild(errorSpan);
+  }
+
+  function clearError(input) {
+    input.classList.remove('input-error');
+    const oldError = input.parentElement.querySelector('.error-text');
+    if (oldError) oldError.remove();
+  }
+
+  function validateCommonFields(form) {
+    let isValid = true;
+
+    const fullname = form.querySelector('input[name="fullname"]');
+    if (fullname) {
+      clearError(fullname);
+      if (fullname.value.trim().length < 3) {
+        showError(fullname, 'ПІБ має містити щонайменше 3 символи');
+        isValid = false;
+      }
     }
 
-    function showError(input, message) {
-        clearError(input);
-        input.classList.add('input-error');
-        const errorSpan = document.createElement('span');
-        errorSpan.className = 'error-text';
-        errorSpan.textContent = message;
-        input.parentElement.appendChild(errorSpan);
+    const email = form.querySelector('input[name="email"]');
+    if (email) {
+      clearError(email);
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email.value.trim())) {
+        showError(email, 'Введіть коректну пошту (має містити @ та домен)');
+        isValid = false;
+      }
     }
 
-    function clearError(input) {
-        input.classList.remove('input-error');
-        const oldError = input.parentElement.querySelector('.error-text');
-        if (oldError) oldError.remove();
+    const phone = form.querySelector('input[name="phone"]');
+    if (phone) {
+      clearError(phone);
+      if (phone.value.trim().length < 10) {
+        showError(phone, 'Введіть коректний номер телефону');
+        isValid = false;
+      }
     }
 
-    function validateCommonFields(form) {
-        let isValid = true;
+    const selects = form.querySelectorAll('select[required]');
+    selects.forEach((select) => {
+      clearError(select);
+      if (!select.value) {
+        showError(select, 'Оберіть значення зі списку');
+        isValid = false;
+      }
+    });
 
-        const fullname = form.querySelector('input[name="fullname"]');
-        if (fullname) {
-            clearError(fullname);
-            if (fullname.value.trim().length < 3) {
-                showError(fullname, 'ПІБ має містити щонайменше 3 символи');
-                isValid = false;
-            }
-        }
+    const wishes = form.querySelector('input[name="wishes"], textarea[name="wishes"]');
+    if (wishes) {
+      clearError(wishes);
+      if (wishes.value.trim().length < 10) {
+        showError(wishes, 'Додаткові побажання мають містити мінімум 10 символів');
+        isValid = false;
+      }
+    }
 
-        const email = form.querySelector('input[name="email"]');
-        if (email) {
-            clearError(email);
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(email.value.trim())) {
-                showError(email, 'Введіть коректну пошту (має містити @ та домен)');
-                isValid = false;
-            }
-        }
+    return isValid;
+  }
 
-        const phone = form.querySelector('input[name="phone"]');
-        if (phone) {
-            clearError(phone);
-            if (phone.value.trim().length < 10) {
-                showError(phone, 'Введіть коректний номер телефону');
-                isValid = false;
-            }
-        }
+  // 1. Форма «Оренда корту» (Крок 1 + Крок 2)
+  const bookingForm1 = document.getElementById('booking-form-step1');
+  const bookingForm2 = document.getElementById('booking-form-step2');
 
-        const selects = form.querySelectorAll('select[required]');
-        selects.forEach(select => {
-            clearError(select);
-            if (!select.value) {
-                showError(select, 'Оберіть значення зі списку');
-                isValid = false;
-            }
+  if (bookingForm1 && bookingForm2) {
+    bookingForm1.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (validateCommonFields(bookingForm1)) {
+        document.getElementById('booking-modal-step2').showPopover();
+      }
+    });
+
+    bookingForm2.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (validateCommonFields(bookingForm2)) {
+        const data1 = Object.fromEntries(new FormData(bookingForm1).entries());
+        const data2 = Object.fromEntries(new FormData(bookingForm2).entries());
+        const fullBookingData = {
+          ...data1,
+          need_trainer: bookingForm1.querySelector('input[name="need_trainer"]').checked,
+          ...data2,
+        };
+
+        console.log('=== Дані форми «Оренда корту» ===');
+        console.table(fullBookingData);
+
+        saveRequestToStorage('racquet_bookings', {
+          id: '#' + (103 + (JSON.parse(localStorage.getItem('racquet_bookings'))?.length || 0)),
+          client: fullBookingData.fullname,
+          phone: fullBookingData.phone,
+          court:
+            fullBookingData.court_type === 'clay'
+              ? 'Ґрунт'
+              : fullBookingData.court_type === 'grass'
+              ? 'Трава'
+              : 'Хард',
+          datetime: `${fullBookingData.booking_date}, ${fullBookingData.booking_time}`,
+          trainer: fullBookingData.need_trainer ? 'Так' : 'Ні',
+          status: 'Очікує',
         });
 
-        const wishes = form.querySelector('input[name="wishes"], textarea[name="wishes"]');
-        if (wishes) {
-            clearError(wishes);
-            if (wishes.value.trim().length < 10) {
-                showError(wishes, 'Додаткові побажання мають містити мінімум 10 символів');
-                isValid = false;
-            }
-        }
+        bookingForm1.reset();
+        bookingForm2.reset();
 
-        return isValid;
-    }
+        document.getElementById('booking-modal-step2').hidePopover();
+        document.getElementById('booking-modal-step1').hidePopover();
+        const modal3 = document.getElementById('booking-modal-step3');
+        modal3.querySelector('.success-message').textContent =
+          'Форма успішно надіслана! Дякую! Ми вам перезвонимо для підтвердження броні!';
+        modal3.showPopover();
+      }
+    });
+  }
 
-    // 1. Форма «Оренда корту» (Крок 1 + Крок 2)
-    const bookingForm1 = document.getElementById('booking-form-step1');
-    const bookingForm2 = document.getElementById('booking-form-step2');
+  // 2. Форма «Оформлення абонементу»
+  const subForm = document.getElementById('subscription-form');
+  if (subForm) {
+    subForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (validateCommonFields(subForm)) {
+        const subData = Object.fromEntries(new FormData(subForm).entries());
 
-    if (bookingForm1 && bookingForm2) {
-        bookingForm1.addEventListener('submit', (event) => {
-            event.preventDefault();
-            if (validateCommonFields(bookingForm1)) {
-                document.getElementById('booking-modal-step2').showPopover();
-            }
+        console.log('=== Дані форми «Оформлення абонементу» ===');
+        console.table(subData);
+
+        const subNames = {
+          standard: 'Стандарт (8 занять)',
+          unlimited: 'Безліміт',
+          kids: 'Дитячий абонемент',
+        };
+        const callNames = {
+          anytime: 'Будь-коли',
+          evening: 'Ввечері',
+          morning: 'Уранці',
+        };
+
+        saveRequestToStorage('racquet_subscriptions', {
+          id: '#' + (303 + (JSON.parse(localStorage.getItem('racquet_subscriptions'))?.length || 0)),
+          client: subData.fullname,
+          phone: subData.phone,
+          email: subData.email,
+          type: subNames[subData.subscription_type] || subData.subscription_type,
+          callTime: callNames[subData.call_time] || subData.call_time,
+          status: 'Очікує',
         });
 
-        bookingForm2.addEventListener('submit', (event) => {
-            event.preventDefault();
-            if (validateCommonFields(bookingForm2)) {
-                const data1 = Object.fromEntries(new FormData(bookingForm1).entries());
-                const data2 = Object.fromEntries(new FormData(bookingForm2).entries());
-                const fullBookingData = {
-                    ...data1,
-                    need_trainer: bookingForm1.querySelector('input[name="need_trainer"]').checked,
-                    ...data2
-                };
-
-                console.log('=== Дані форми «Оренда корту» ===');
-                console.table(fullBookingData);
-
-                saveRequestToStorage('racquet_bookings', {
-                    id: '#' + (103 + (JSON.parse(localStorage.getItem('racquet_bookings'))?.length || 0)),
-                    client: fullBookingData.fullname,
-                    phone: fullBookingData.phone,
-                    court: fullBookingData.court_type === 'clay' ? 'Ґрунт' : fullBookingData.court_type === 'grass' ? 'Трава' : 'Хард',
-                    datetime: `${fullBookingData.booking_date}, ${fullBookingData.booking_time}`,
-                    trainer: fullBookingData.need_trainer ? 'Так' : 'Ні',
-                    status: 'Очікує'
-                });
-
-                bookingForm1.reset();
-                bookingForm2.reset();
-
-                document.getElementById('booking-modal-step2').hidePopover();
-                document.getElementById('booking-modal-step1').hidePopover();
-                const modal3 = document.getElementById('booking-modal-step3');
-                modal3.querySelector('.success-message').textContent =
-                    'Форма успішно надіслана! Дякую! Ми вам перезвонимо для підтвердження броні!';
-                modal3.showPopover();
-            }
-        });
-    }
-
-    // 2. Форма «Оформлення абонементу»
-    const subForm = document.getElementById('subscription-form');
-    if (subForm) {
-        subForm.addEventListener('submit', (event) => {
-            event.preventDefault();
-            if (validateCommonFields(subForm)) {
-                const subData = Object.fromEntries(new FormData(subForm).entries());
-
-                console.log('=== Дані форми «Оформлення абонементу» ===');
-                console.table(subData);
-
-                const subNames = {
-                    standard: 'Стандарт (8 занять)',
-                    unlimited: 'Безліміт',
-                    kids: 'Дитячий абонемент'
-                };
-                const callNames = {
-                    anytime: 'Будь-коли',
-                    evening: 'Ввечері',
-                    morning: 'Уранці'
-                };
-
-                saveRequestToStorage('racquet_subscriptions', {
-                    id: '#' + (303 + (JSON.parse(localStorage.getItem('racquet_subscriptions'))?.length || 0)),
-                    client: subData.fullname,
-                    phone: subData.phone,
-                    email: subData.email,
-                    type: subNames[subData.subscription_type] || subData.subscription_type,
-                    callTime: callNames[subData.call_time] || subData.call_time,
-                    status: 'Очікує'
-                });
-
-                subForm.reset();
-                document.getElementById('subscription-modal-step1').hidePopover();
-                const step2 = document.getElementById('subscription-modal-step2');
-                step2.querySelector('.success-message').textContent =
-                    'Форма успішно надіслана! Дякую! Ми вам передзвонимо щодо деталей абонементу!';
-                step2.showPopover();
-            }
-        });
-    }
+        subForm.reset();
+        document.getElementById('subscription-modal-step1').hidePopover();
+        const step2 = document.getElementById('subscription-modal-step2');
+        step2.querySelector('.success-message').textContent =
+          'Форма успішно надіслана! Дякую! Ми вам передзвонимо щодо деталей абонементу!';
+        step2.showPopover();
+      }
+    });
+  }
 
   // 3. Форма «Заняття у дитячій групі» (kids_tennis.html)
-    const kidsForm = document.getElementById('kids-tennis-form');
-    if (kidsForm) {
-        kidsForm.addEventListener('submit', (event) => {
-            event.preventDefault();
-            if (validateCommonFields(kidsForm)) {
-                const kidsData = Object.fromEntries(new FormData(kidsForm).entries());
+  const kidsForm = document.getElementById('kids-tennis-form');
+  if (kidsForm) {
+    kidsForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (validateCommonFields(kidsForm)) {
+        const kidsData = Object.fromEntries(new FormData(kidsForm).entries());
 
-                console.log('=== Дані форми «Заняття у дитячій групі» ===');
-                console.table(kidsData);
+        console.log('=== Дані форми «Заняття у дитячій групі» ===');
+        console.table(kidsData);
 
-                saveRequestToStorage('racquet_kids', {
-                    id: '#' + (203 + (JSON.parse(localStorage.getItem('racquet_kids'))?.length || 0)),
-                    parent: kidsData.fullname,
-                    phone: kidsData.phone,
-                    email: kidsData.email,
-                    wishes: kidsData.wishes,
-                    status: 'Очікує'
-                });
-
-                kidsForm.reset();
-
-                document.getElementById('kids-group-modal-step1').hidePopover();
-                const step2 = document.getElementById('kids-group-modal-step2');
-                step2.querySelector('.success-message').textContent =
-                    'Форма успішно надіслана! Дякую! Ми вам перезвонимо для підтвердження заявки і обговорення деталей!';
-                step2.showPopover();
-            }
+        saveRequestToStorage('racquet_kids', {
+          id: '#' + (203 + (JSON.parse(localStorage.getItem('racquet_kids'))?.length || 0)),
+          parent: kidsData.fullname,
+          phone: kidsData.phone,
+          email: kidsData.email,
+          wishes: kidsData.wishes,
+          status: 'Очікує',
         });
+
+        kidsForm.reset();
+
+        document.getElementById('kids-group-modal-step1').hidePopover();
+        const step2 = document.getElementById('kids-group-modal-step2');
+        step2.querySelector('.success-message').textContent =
+          'Форма успішно надіслана! Дякую! Ми вам перезвонимо для підтвердження заявки і обговорення деталей!';
+        step2.showPopover();
+      }
+    });
+  }
+}
+
+/**
+ * Вивід заявок у таблицях адмін-панелі (admin_dashboard.html)
+ */
+function initAdminDashboard() {
+  const bookingsBody = document.getElementById('bookings-table-body');
+  if (bookingsBody) {
+    const bookings = JSON.parse(localStorage.getItem('racquet_bookings')) || [];
+    bookings.forEach((item) => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${item.id}</td>
+        <td>${item.client}</td>
+        <td>${item.phone}</td>
+        <td>${item.court}</td>
+        <td>${item.datetime}</td>
+        <td>${item.trainer}</td>
+        <td class="status-cell">${item.status}</td>
+        <td>
+          <button type="button" class="btn-confirm">Підтвердити</button>
+          <button type="button" class="btn-cancel">Скасувати</button>
+        </td>
+      `;
+      bookingsBody.appendChild(row);
+    });
+  }
+
+  const kidsBody = document.getElementById('kids-table-body');
+  if (kidsBody) {
+    const kidsRequests = JSON.parse(localStorage.getItem('racquet_kids')) || [];
+    kidsRequests.forEach((item) => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${item.id}</td>
+        <td>${item.parent}</td>
+        <td>${item.phone}</td>
+        <td>${item.email}</td>
+        <td>${item.wishes}</td>
+        <td>—</td>
+        <td class="status-cell">${item.status}</td>
+        <td>
+          <button type="button" class="btn-confirm">Підтвердити</button>
+          <button type="button" class="btn-cancel">Скасувати</button>
+        </td>
+      `;
+      kidsBody.appendChild(row);
+    });
+  }
+
+  const subsBody = document.getElementById('subscriptions-table-body');
+  if (subsBody) {
+    const subs = JSON.parse(localStorage.getItem('racquet_subscriptions')) || [];
+    subs.forEach((item) => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${item.id}</td>
+        <td>${item.client}</td>
+        <td>${item.phone}</td>
+        <td>${item.email}</td>
+        <td>${item.type}</td>
+        <td>${item.callTime}</td>
+        <td class="status-cell">${item.status}</td>
+        <td>
+          <button type="button" class="btn-confirm">Підтвердити</button>
+          <button type="button" class="btn-cancel">Скасувати</button>
+        </td>
+      `;
+      subsBody.appendChild(row);
+    });
+  }
+
+  document.addEventListener('click', (event) => {
+    if (
+      event.target.classList.contains('btn-confirm') ||
+      event.target.classList.contains('btn-cancel')
+    ) {
+      const row = event.target.closest('tr');
+      if (row) {
+        const cells = row.querySelectorAll('td');
+        const statusCell = cells[cells.length - 2];
+        if (statusCell) {
+          statusCell.textContent = event.target.classList.contains('btn-confirm')
+            ? 'Підтверджено'
+            : 'Скасовано';
+        }
+      }
     }
-});
+  });
+}
