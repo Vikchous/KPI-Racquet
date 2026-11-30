@@ -600,7 +600,7 @@ figcaption,
 /* Номери пунктів — такі ж, як у заголовка «2. Основні визначення» */
 .rules-panels .rule-num {
     font-family: 'Abel', sans-serif !important;
-    font-size: 22px !important;
+    font-size: 20px !important;
     font-weight: normal !important;
     line-height: inherit !important;
     color: #242038;
