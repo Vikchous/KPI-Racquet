@@ -597,14 +597,14 @@ figcaption,
     color: #8D86C9;
 }
 
-/* Однаковий шрифт і розмір для всіх номерів підпунктів */
+/* Номери пунктів — такі ж, як у заголовка «2. Основні визначення» */
 .rules-panels .rule-num {
     font-family: 'Abel', sans-serif !important;
-    font-size: 16px !important;
-    font-weight: 700 !important;
-    line-height: 1.6 !important;
-    color: inherit;
-    margin-right: 4px;
+    font-size: 22px !important;
+    font-weight: normal !important;
+    line-height: inherit !important;
+    color: #242038;
+    margin-right: 6px;
 }
 
 /* 12. Кремові блоки та FAQ */
@@ -855,29 +855,4 @@ figcaption,
     border-top: 1px solid rgba(0, 0, 0, 0.08);
     padding-top: 20px;
     width: 100%;
-}
-
-/* Усі цифри пунктів і підпунктів (1.1., 3.1., 3.2., 4.1. тощо) */
-.rules-panels .rule-num {
-  font-family: 'Abel', sans-serif !important;
-  font-size: 24px;
-  font-weight: 400;
-  color: #333333;
-}
-.input-error {
-    border: 2px solid #e53935 !important;
-    background-color: #fff5f5;
-}
-
-.error-text {
-    display: block;
-    color: #e53935;
-    font-size: 13px;
-    margin-top: 4px;
-}
-
-.success-banner {
-    color: #2e7d32;
-    font-weight: bold;
-    margin-bottom: 10px;
 }
