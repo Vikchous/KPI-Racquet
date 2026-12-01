@@ -739,8 +739,9 @@ main > section h2 {
         opacity: 1;
     }
 
-    .main-nav a:hover {
+    .main-nav a.nav-hover {
         background-color: rgba(141, 134, 201, 0.2);
+        text-decoration: none;
     }
 
     .court_types_section {
