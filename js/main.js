@@ -5,6 +5,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initRulesTabs();
   initFormsValidation();
   initAdminDashboard();
+  initThemeToggle();
+  initNavHover();
+  initFontSizeKeys();
+  initCarousels();
+  initBurgerAutoClose();
 });
 
 /**
@@ -565,5 +570,184 @@ function initAdminDashboard() {
         localStorage.setItem(storageKey, JSON.stringify(updatedList));
       }
     }
+  });
+}
+
+const THEME_STORAGE_KEY = 'racquet_theme';
+const FONT_SCALE_STORAGE_KEY = 'racquet_font_scale';
+
+applySavedTheme();
+
+function readStorage(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch (error) {
+    return null;
+  }
+}
+
+function writeStorage(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (error) {
+    console.warn('LocalStorage недоступний:', error);
+  }
+}
+
+function applySavedTheme() {
+  const isDark = readStorage(THEME_STORAGE_KEY) === 'dark';
+  document.body.classList.toggle('dark-theme', isDark);
+  updateThemeButton(isDark);
+}
+
+function updateThemeButton(isDark) {
+  const button = document.getElementById('theme-toggle');
+  if (!button) return;
+
+  button.setAttribute('aria-pressed', String(isDark));
+  button.title = isDark ? 'Увімкнути світлу тему' : 'Увімкнути темну тему';
+
+  const icon = button.querySelector('.theme-toggle-icon');
+  if (icon) icon.textContent = isDark ? '☀' : '☾';
+}
+
+function initThemeToggle() {
+  const button = document.getElementById('theme-toggle');
+  if (!button) return;
+
+  button.addEventListener('click', () => {
+    const isDark = document.body.classList.toggle('dark-theme');
+    writeStorage(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+    updateThemeButton(isDark);
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === THEME_STORAGE_KEY) applySavedTheme();
+  });
+}
+
+function initNavHover() {
+  const navLinks = document.querySelectorAll('.main-nav a');
+
+  navLinks.forEach((link) => {
+    const addHighlight = () => link.classList.add('nav-hover');
+    const removeHighlight = () => link.classList.remove('nav-hover');
+
+    link.addEventListener('mouseenter', addHighlight);
+    link.addEventListener('mouseleave', removeHighlight);
+    link.addEventListener('focus', addHighlight);
+    link.addEventListener('blur', removeHighlight);
+  });
+}
+
+function initFontSizeKeys() {
+  const minScale = 0.8;
+  const maxScale = 1.5;
+  const step = 0.1;
+  const textSelector = [
+    'main h1', 'main h2', 'main h3', 'main h4', 'main p', 'main li', 'main a',
+    'main span', 'main label', 'main summary', 'main th', 'main td', 'main button',
+    '.modal-window h2', '.modal-window h3', '.modal-window p', '.modal-window label',
+    '.modal-window button', 'footer p', 'footer a',
+  ].join(', ');
+
+  let currentScale = parseFloat(readStorage(FONT_SCALE_STORAGE_KEY)) || 1;
+  let hideIndicatorTimer = null;
+
+  const indicator = document.createElement('div');
+  indicator.className = 'font-size-indicator';
+  indicator.setAttribute('role', 'status');
+  indicator.setAttribute('aria-live', 'polite');
+  document.body.append(indicator);
+
+  function applyScale() {
+    document.querySelectorAll(textSelector).forEach((element) => {
+      if (!element.dataset.baseFontSize) {
+        element.dataset.baseFontSize = parseFloat(getComputedStyle(element).fontSize);
+      }
+      if (currentScale === 1) {
+        element.style.removeProperty('font-size');
+      } else {
+        const newSize = (element.dataset.baseFontSize * currentScale).toFixed(1);
+        element.style.setProperty('font-size', `${newSize}px`, 'important');
+      }
+    });
+  }
+
+  function showIndicator() {
+    indicator.textContent = `Розмір шрифту: ${Math.round(currentScale * 100)}%`;
+    indicator.classList.add('visible');
+    clearTimeout(hideIndicatorTimer);
+    hideIndicatorTimer = setTimeout(() => indicator.classList.remove('visible'), 1500);
+  }
+
+  if (currentScale !== 1) applyScale();
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+
+    const target = event.target;
+    if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]')) {
+      return;
+    }
+
+    event.preventDefault();
+
+    const direction = event.key === 'ArrowUp' ? 1 : -1;
+    const nextScale = Math.round((currentScale + direction * step) * 10) / 10;
+    currentScale = Math.min(maxScale, Math.max(minScale, nextScale));
+
+    applyScale();
+    writeStorage(FONT_SCALE_STORAGE_KEY, String(currentScale));
+    showIndicator();
+  });
+}
+
+function initCarousels() {
+  const arrowButtons = document.querySelectorAll('.carousel-btn, .carousel-arrow');
+
+  arrowButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const scope = button.closest('.services-block, section');
+      if (!scope) return;
+
+      const track = scope.querySelector('.trainers-track, .services-track, .carousel-track');
+      if (!track || !track.firstElementChild) return;
+
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const step = track.firstElementChild.getBoundingClientRect().width + gap;
+      const isPrev = button.classList.contains('prev-btn') || button.classList.contains('prev');
+      const isAtStart = track.scrollLeft <= 2;
+      const isAtEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+
+      if (!isPrev && isAtEnd) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else if (isPrev && isAtStart) {
+        track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: isPrev ? -step : step, behavior: 'smooth' });
+      }
+    });
+  });
+}
+
+function initBurgerAutoClose() {
+  const navToggle = document.getElementById('nav-toggle');
+  if (!navToggle) return;
+
+  document.querySelectorAll('.main-nav a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navToggle.checked = false;
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') navToggle.checked = false;
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!navToggle.checked) return;
+    if (event.target.closest('.main-nav, .burger, .nav-toggle')) return;
+    navToggle.checked = false;
   });
 }
