@@ -316,6 +316,8 @@ const I18N_DICT = {
     btn_hide: 'Hide',
     btn_show_all: 'Show all',
     btn_collapse: 'Collapse',
+    admin_greeting: 'Admin:',
+    btn_logout: 'Log out',
 
     // Dynamic JS Elements
     club_schedule: 'Racquet Club opening hours: daily from 08:00 to 21:00 (no days off).',
@@ -583,8 +585,6 @@ const I18N_DICT = {
     news_6_title: 'Night Tennis Tournament',
     news_6_p1: 'A special format for night sports enthusiasts! Join our friendly tournament with great music, refreshing drinks, and tennis until dawn.',
     news_6_p2: 'The tournament kicks off at 22:00. Expect an atmospheric evening, a live DJ set, and gifts for every participant.',
-    admin_greeting: 'Admin:',
-    btn_logout: 'Log out',
   },
 };
 
@@ -833,6 +833,82 @@ function initRulesTabs() {
 }
 
 /**
+ * Авторизація та захист адмін-панелі
+ */
+const ADMIN_AUTH_KEY = 'racquet_admin_auth';
+const ADMIN_USER_KEY = 'racquet_admin_user';
+const ADMIN_LOGIN = 'admin';
+const ADMIN_PASS = 'admin123';
+
+function initAdminAuth() {
+  // 1. Обробка форми входу на admin_login.html
+  const loginForm = document.getElementById('admin-login-form');
+  if (loginForm) {
+    if (sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true') {
+      window.location.href = 'admin_dashboard.html';
+      return;
+    }
+
+    loginForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const loginInput = loginForm.querySelector('input[name="login"]');
+      const passInput = loginForm.querySelector('input[name="password"]');
+      const errorBox = document.getElementById('admin-login-error');
+
+      if (errorBox) errorBox.textContent = '';
+      if (loginInput) loginInput.classList.remove('input-error');
+      if (passInput) passInput.classList.remove('input-error');
+
+      const enteredLogin = loginInput ? loginInput.value.trim() : '';
+      const enteredPass = passInput ? passInput.value.trim() : '';
+
+      if (enteredLogin === ADMIN_LOGIN && enteredPass === ADMIN_PASS) {
+        sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
+        sessionStorage.setItem(ADMIN_USER_KEY, enteredLogin);
+        window.location.href = 'admin_dashboard.html';
+      } else {
+        if (loginInput) loginInput.classList.add('input-error');
+        if (passInput) passInput.classList.add('input-error');
+        if (errorBox) {
+          errorBox.textContent =
+            getCurrentLang() === 'en'
+              ? 'Invalid login or password!'
+              : 'Невірний логін або пароль!';
+        }
+      }
+    });
+  }
+
+  // 2. Захист сторінки admin_dashboard.html
+  const isDashboard =
+    window.location.pathname.includes('admin_dashboard') ||
+    document.getElementById('bookings-table-body');
+
+  if (isDashboard && sessionStorage.getItem(ADMIN_AUTH_KEY) !== 'true') {
+    window.location.href = 'admin_login.html';
+    return;
+  }
+
+  // 3. Відображення імені адміністратора
+  const usernameDisplay = document.getElementById('admin-username-display');
+  if (usernameDisplay) {
+    const savedUser = sessionStorage.getItem(ADMIN_USER_KEY) || ADMIN_LOGIN;
+    usernameDisplay.textContent = savedUser;
+  }
+
+  // 4. Кнопка «Вийти»
+  const logoutBtn = document.getElementById('admin-logout-btn');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', () => {
+      sessionStorage.removeItem(ADMIN_AUTH_KEY);
+      sessionStorage.removeItem(ADMIN_USER_KEY);
+      window.location.href = 'admin_login.html';
+    });
+  }
+}
+
+/**
 - Валідація форм, блокування зайнятого часу та збереження заявок у LocalStorage
  */
 function initFormsValidation() {
@@ -921,82 +997,6 @@ function initFormsValidation() {
 
     return isValid;
   }
-
-/**
- * Авторизація та захист адмін-панелі
- */
-const ADMIN_AUTH_KEY = 'racquet_admin_auth';
-const ADMIN_USER_KEY = 'racquet_admin_user';
-const ADMIN_LOGIN = 'admin';
-const ADMIN_PASS = 'admin123';
-
-function initAdminAuth() {
-  // 1. Обробка форми входу на admin_login.html
-  const loginForm = document.getElementById('admin-login-form');
-  if (loginForm) {
-    if (sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true') {
-      window.location.href = 'admin_dashboard.html';
-      return;
-    }
-
-    loginForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-
-      const loginInput = loginForm.querySelector('input[name="login"]');
-      const passInput = loginForm.querySelector('input[name="password"]');
-      const errorBox = document.getElementById('admin-login-error');
-
-      if (errorBox) errorBox.textContent = '';
-      if (loginInput) loginInput.classList.remove('input-error');
-      if (passInput) passInput.classList.remove('input-error');
-
-      const enteredLogin = loginInput ? loginInput.value.trim() : '';
-      const enteredPass = passInput ? passInput.value.trim() : '';
-
-      if (enteredLogin === ADMIN_LOGIN && enteredPass === ADMIN_PASS) {
-        sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
-        sessionStorage.setItem(ADMIN_USER_KEY, enteredLogin);
-        window.location.href = 'admin_dashboard.html';
-      } else {
-        if (loginInput) loginInput.classList.add('input-error');
-        if (passInput) passInput.classList.add('input-error');
-        if (errorBox) {
-          errorBox.textContent =
-            getCurrentLang() === 'en'
-              ? 'Invalid login or password!'
-              : 'Невірний логін або пароль!';
-        }
-      }
-    });
-  }
-
-  // 2. Захист сторінки admin_dashboard.html
-  const isDashboard =
-    window.location.pathname.includes('admin_dashboard') ||
-    document.getElementById('bookings-table-body');
-
-  if (isDashboard && sessionStorage.getItem(ADMIN_AUTH_KEY) !== 'true') {
-    window.location.href = 'admin_login.html';
-    return;
-  }
-
-  // 3. Відображення імені адміністратора
-  const usernameDisplay = document.getElementById('admin-username-display');
-  if (usernameDisplay) {
-    const savedUser = sessionStorage.getItem(ADMIN_USER_KEY) || ADMIN_LOGIN;
-    usernameDisplay.textContent = savedUser;
-  }
-
-  // 4. Кнопка «Вийти»
-  const logoutBtn = document.getElementById('admin-logout-btn');
-  if (logoutBtn) {
-    logoutBtn.addEventListener('click', () => {
-      sessionStorage.removeItem(ADMIN_AUTH_KEY);
-      sessionStorage.removeItem(ADMIN_USER_KEY);
-      window.location.href = 'admin_login.html';
-    });
-  }
-}
 
   // 1. Форма «Оренда корту» (Крок 1 + Крок 2)
   const bookingForm1 = document.getElementById('booking-form-step1');
