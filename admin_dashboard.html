@@ -211,7 +211,7 @@
                     <h2>Додати нову новину</h2>
                     <p class="admin-card-desc">Заповніть форму для публікації новини або анонсу на сайті.</p>
 
-                    <form action="#" method="POST" enctype="multipart/form-data" class="admin-news-form">
+                    <form id="admin-news-form" class="admin-news-form" novalidate>
                         <p class="form-group">
                             <label for="news-title">Заголовок новини</label>
                             <input type="text" id="news-title" name="title" placeholder="Наприклад: Любительський турнір..." required>
@@ -224,7 +224,7 @@
 
                         <p class="form-group">
                             <label for="news-image">Зображення новини</label>
-                            <input type="file" id="news-image" name="image" accept="image/*" required>
+                            <input type="file" id="news-image" name="image" accept="image/*">
                         </p>
 
                         <p class="form-group">
@@ -237,10 +237,32 @@
                             <textarea id="news-full" name="full_text" rows="5" placeholder="Детальний опис події..." required></textarea>
                         </p>
 
+                        <p id="admin-news-status" style="margin: 10px 0; font-weight: 600; min-height: 20px;"></p>
+
                         <p class="form-submit">
                             <button type="submit" class="btn-primary-purple">Опублікувати новину</button>
                         </p>
                     </form>
+
+                    <hr style="margin: 28px 0; border: none; border-top: 1px solid rgba(30, 30, 36, 0.15);">
+
+                    <h3>Управління новинами на сайті</h3>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <caption>Список усіх новин</caption>
+                            <thead>
+                                <tr>
+                                    <th>Фото</th>
+                                    <th>Заголовок</th>
+                                    <th>Дата</th>
+                                    <th>Дії</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-news-table-body">
+                        
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
 
             </div>
