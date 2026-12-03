@@ -615,6 +615,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFormsValidation();
   initAdminAuth();
   initAdminDashboard();
+  initNewsManagement();
   initThemeToggle();
   initNavHover();
   initFontSizeKeys();
@@ -1519,4 +1520,281 @@ function initBurgerAutoClose() {
     if (event.target.closest('.main-nav, .burger, .nav-toggle')) return;
     navToggle.checked = false;
   });
+}
+/**
+ * Управління новинами: публікація та видалення в адмін-панелі + вивід на news.html
+ */
+const NEWS_STORAGE_KEY = 'racquet_custom_news';
+const HIDDEN_STATIC_NEWS_KEY = 'racquet_hidden_static_news';
+
+function initNewsManagement() {
+  const staticNewsMeta = [
+    { id: '1', title: 'Любительський турнір з тенісу', date: '2025-07-22', image: 'images/news1.jpg' },
+    { id: '2', title: 'Оновлення хард-покриття', date: '2025-04-04', image: 'images/news2.jpg' },
+    { id: '3', title: 'Набір у дитячі секції', date: '2025-10-15', image: 'images/news3.jpg' },
+    { id: '4', title: 'Майстер-клас від старшого тренера', date: '2025-08-12', image: 'images/news4.jpg' },
+    { id: '5', title: 'Тестування топових ракеток', date: '2025-06-22', image: 'images/news5.jpg' },
+    { id: '6', title: 'Нічний турнір з тенісу', date: '2025-12-18', image: 'images/news6.jpg' },
+  ];
+
+  function getCustomNews() {
+    try {
+      return JSON.parse(localStorage.getItem(NEWS_STORAGE_KEY)) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveCustomNews(list) {
+    localStorage.setItem(NEWS_STORAGE_KEY, JSON.stringify(list));
+  }
+
+  function getHiddenStaticIds() {
+    try {
+      return JSON.parse(localStorage.getItem(HIDDEN_STATIC_NEWS_KEY)) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveHiddenStaticIds(ids) {
+    localStorage.setItem(HIDDEN_STATIC_NEWS_KEY, JSON.stringify(ids));
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatNewsDate(isoDate) {
+    if (!isoDate) return '';
+    const dateObj = new Date(isoDate + 'T00:00:00');
+    if (Number.isNaN(dateObj.getTime())) return isoDate;
+    const lang = getCurrentLang();
+    if (lang === 'en') {
+      return dateObj.toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+      });
+    }
+    return dateObj.toLocaleDateString('uk-UA', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
+  }
+
+  // Стиснення завантаженого зображення перед збереженням у localStorage
+  function compressImageToDataUrl(file) {
+    return new Promise((resolve) => {
+      if (!file) {
+        resolve('images/news1.jpg');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxWidth = 800;
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.78));
+        };
+        img.onerror = () => resolve('images/news1.jpg');
+        img.src = e.target.result;
+      };
+      reader.onerror = () => resolve('images/news1.jpg');
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // 1. Рендер на сторінці новин (news.html)
+  const newsGrid = document.querySelector('.news-grid');
+  if (newsGrid) {
+    const hiddenIds = getHiddenStaticIds();
+    hiddenIds.forEach((staticId) => {
+      const btn = newsGrid.querySelector(`[popovertarget="news-modal-${staticId}"]`);
+      const card = btn?.closest('.news-card');
+      if (card) card.remove();
+      const modal = document.getElementById(`news-modal-${staticId}`);
+      if (modal) modal.remove();
+    });
+
+    const customNews = getCustomNews();
+    // Виводимо нові новини на початку стрічки
+    [...customNews].reverse().forEach((item) => {
+      const modalId = `news-modal-custom-${item.id}`;
+      const formattedDate = formatNewsDate(item.date);
+
+      const article = document.createElement('article');
+      article.className = 'news-card';
+      article.dataset.customNewsId = item.id;
+      article.innerHTML = `
+        <div class="news-thumb">
+          <img src="${item.image}" alt="${escapeHtml(item.title)}">
+        </div>
+        <div class="news-content">
+          <time datetime="${escapeHtml(item.date)}" class="news-date">${escapeHtml(formattedDate)}</time>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p class="news-excerpt">${escapeHtml(item.excerpt)}</p>
+          <button type="button" class="btn-news-more" popovertarget="${modalId}" data-i18n="btn_details">${t('btn_details')}</button>
+        </div>
+      `;
+      newsGrid.prepend(article);
+
+      const paragraphsHtml = escapeHtml(item.fullText)
+        .split(/\n+/)
+        .filter(Boolean)
+        .map((p) => `<p>${p}</p>`)
+        .join('');
+
+      const modal = document.createElement('div');
+      modal.id = modalId;
+      modal.setAttribute('popover', '');
+      modal.className = 'modal-window news-modal-window';
+      modal.innerHTML = `
+        <button type="button" class="modal-close-btn" popovertarget="${modalId}" popovertargetaction="hide" aria-label="Закрити вікно">&times;</button>
+        <div class="news-modal-content">
+          <time datetime="${escapeHtml(item.date)}" class="news-date">${escapeHtml(formattedDate)}</time>
+          <h2>${escapeHtml(item.title)}</h2>
+          <p><img src="${item.image}" alt="${escapeHtml(item.title)}"></p>
+          <div class="news-full-body">
+            ${paragraphsHtml}
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    });
+  }
+
+  // 2. Таблиця та форма новин в адмін-панелі (admin_dashboard.html)
+  const adminNewsTableBody = document.getElementById('admin-news-table-body');
+  const adminNewsForm = document.getElementById('admin-news-form');
+
+  function renderAdminNewsTable() {
+    if (!adminNewsTableBody) return;
+    adminNewsTableBody.innerHTML = '';
+
+    const customNews = getCustomNews();
+    const hiddenStatic = getHiddenStaticIds();
+
+    // Спочатку нові додані новини
+    [...customNews].reverse().forEach((item) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><img src="${item.image}" alt="" style="width: 64px; height: 44px; object-fit: cover; border-radius: 4px;"></td>
+        <td>${escapeHtml(item.title)}</td>
+        <td>${escapeHtml(formatNewsDate(item.date))}</td>
+        <td>
+          <button type="button" class="btn-danger btn-sm" data-delete-custom-news="${item.id}">Видалити</button>
+        </td>
+      `;
+      adminNewsTableBody.appendChild(tr);
+    });
+
+    // Потім базові новини сайту (які ще не видалені)
+    staticNewsMeta
+      .filter((item) => !hiddenStatic.includes(item.id))
+      .forEach((item) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><img src="${item.image}" alt="" style="width: 64px; height: 44px; object-fit: cover; border-radius: 4px;"></td>
+          <td>${escapeHtml(item.title)}</td>
+          <td>${escapeHtml(formatNewsDate(item.date))}</td>
+          <td>
+            <button type="button" class="btn-danger btn-sm" data-delete-static-news="${item.id}">Видалити</button>
+          </td>
+        `;
+        adminNewsTableBody.appendChild(tr);
+      });
+  }
+
+  if (adminNewsTableBody) {
+    renderAdminNewsTable();
+
+    adminNewsTableBody.addEventListener('click', (event) => {
+      const customBtn = event.target.closest('[data-delete-custom-news]');
+      if (customBtn) {
+        const idToDelete = customBtn.getAttribute('data-delete-custom-news');
+        const updated = getCustomNews().filter((item) => item.id !== idToDelete);
+        saveCustomNews(updated);
+        renderAdminNewsTable();
+        return;
+      }
+
+      const staticBtn = event.target.closest('[data-delete-static-news]');
+      if (staticBtn) {
+        const staticId = staticBtn.getAttribute('data-delete-static-news');
+        const hidden = getHiddenStaticIds();
+        if (!hidden.includes(staticId)) {
+          hidden.push(staticId);
+          saveHiddenStaticIds(hidden);
+        }
+        renderAdminNewsTable();
+      }
+    });
+  }
+
+  if (adminNewsForm) {
+    const dateInput = adminNewsForm.querySelector('#news-date');
+    if (dateInput && !dateInput.value) {
+      dateInput.value = new Date().toISOString().slice(0, 10);
+    }
+
+    adminNewsForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const statusEl = document.getElementById('admin-news-status');
+      const title = adminNewsForm.querySelector('#news-title').value.trim();
+      const date = adminNewsForm.querySelector('#news-date').value;
+      const excerpt = adminNewsForm.querySelector('#news-excerpt').value.trim();
+      const fullText = adminNewsForm.querySelector('#news-full').value.trim();
+      const fileInput = adminNewsForm.querySelector('#news-image');
+      const file = fileInput?.files?.[0] || null;
+
+      if (!title || !date || !excerpt || !fullText) {
+        if (statusEl) {
+          statusEl.style.color = '#d93025';
+          statusEl.textContent = 'Будь ласка, заповніть заголовок, дату, анонс та повний текст.';
+        }
+        return;
+      }
+
+      try {
+        const imageDataUrl = await compressImageToDataUrl(file);
+        const list = getCustomNews();
+        list.push({
+          id: String(Date.now()),
+          title,
+          date,
+          image: imageDataUrl,
+          excerpt,
+          fullText,
+        });
+        saveCustomNews(list);
+
+        adminNewsForm.reset();
+        if (dateInput) dateInput.value = new Date().toISOString().slice(0, 10);
+        renderAdminNewsTable();
+
+        if (statusEl) {
+          statusEl.style.color = '#1e7e34';
+          statusEl.textContent = 'Новину успішно опубліковано на сайті!';
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.style.color = '#d93025';
+          statusEl.textContent = 'Не вдалося зберегти новину (спробуйте менше зображення).';
+        }
+      }
+    });
+  }
 }
