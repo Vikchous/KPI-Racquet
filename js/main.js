@@ -922,7 +922,10 @@ function initFormsValidation() {
     return isValid;
   }
 
- const ADMIN_AUTH_KEY = 'racquet_admin_auth';
+/**
+ * Авторизація та захист адмін-панелі
+ */
+const ADMIN_AUTH_KEY = 'racquet_admin_auth';
 const ADMIN_USER_KEY = 'racquet_admin_user';
 const ADMIN_LOGIN = 'admin';
 const ADMIN_PASS = 'admin123';
