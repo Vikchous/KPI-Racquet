@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Київський тенісний клуб "Racquet"</title>
+    <title data-i18n="idx_page_title">Київський тенісний клуб "Racquet"</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Abel&family=Abhaya+Libre:wght@400;700&display=swap" rel="stylesheet">
@@ -23,27 +23,27 @@
 
                 <nav class="main-nav">
                     <ul>
-                        <li><a href="index.html" class="active">Головна</a></li>
-                        <li><a href="about.html">Про клуб</a></li>
-                        <li><a href="#services">Послуги</a></li>
-                        <li><a href="kids_tennis.html">Дитячий теніс</a></li>
-                        <li><a href="news.html">Новини</a></li>
-                        <li><a href="#services">Ціни</a></li>
-                        <li><a href="#contacts">Контакти</a></li>
+                        <li><a href="index.html" class="active" data-i18n="nav_home">Головна</a></li>
+                        <li><a href="about.html" data-i18n="nav_about">Про клуб</a></li>
+                        <li><a href="#services" data-i18n="nav_services">Послуги</a></li>
+                        <li><a href="kids_tennis.html" data-i18n="nav_kids">Дитячий теніс</a></li>
+                        <li><a href="news.html" data-i18n="nav_news">Новини</a></li>
+                        <li><a href="#services" data-i18n="nav_prices">Ціни</a></li>
+                        <li><a href="#contacts" data-i18n="nav_contacts">Контакти</a></li>
                     </ul>
                 </nav>
 
                 <div class="header-actions">
                     <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Змінити тему">
                         <span class="theme-toggle-icon" aria-hidden="true">☾</span>
-                        <span class="theme-toggle-text">Змінити тему</span>
+                        <span class="theme-toggle-text" data-i18n="theme_btn_text">Змінити тему</span>
                     </button>
                     <ul class="lang-switcher">
-                        <li class="lang-item active">
-                            <span lang="uk" aria-current="true">UA</span>
+                        <li class="lang-item active" data-lang="uk">
+                            <a href="#uk" lang="uk" aria-current="true">UA</a>
                         </li>
-                        <li class="lang-item">
-                            <a href="/en/" lang="en">EN</a>
+                        <li class="lang-item" data-lang="en">
+                            <a href="#en" lang="en">EN</a>
                         </li>
                     </ul>
                     <div class="header-socials">
@@ -59,14 +59,14 @@
         </header>
 
         <section class="hero_section">
-            <h1>Київський тенісний клуб <br> "Racquet"</h1>
+            <h1 data-i18n="idx_hero_title">Київський тенісний клуб <br> "Racquet"</h1>
 
             <div class="hero_cards">
                 <!-- Картка 1: Оренда корту -->
                 <button type="button" class="hero_card" popovertarget="booking-modal-step1">
                     <div class="hero_card-content">
-                        <span class="card-tag">Послуги</span>
-                        <span class="card-title">Оренда корту</span>
+                        <span class="card-tag" data-i18n="nav_services">Послуги</span>
+                        <span class="card-title" data-i18n="idx_card_rent">Оренда корту</span>
                     </div>
                     <span class="hero_section_card_link_image">
                         <img src="images/ci_external-link.png" alt="">
@@ -76,8 +76,8 @@
                 <!-- Картка 2: Дитячий теніс -->
                 <a href="kids_tennis.html" class="hero_card">
                     <div class="hero_card-content">
-                        <span class="card-tag">Послуги</span>
-                        <span class="card-title">Дитячий теніс</span>
+                        <span class="card-tag" data-i18n="nav_services">Послуги</span>
+                        <span class="card-title" data-i18n="nav_kids">Дитячий теніс</span>
                     </div>
                     <span class="hero_section_card_link_image">
                         <img src="images/ci_external-link.png" alt="">
@@ -87,8 +87,8 @@
                 <!-- Картка 3: Збори команд -->
                 <a href="news.html" class="hero_card">
                     <div class="hero_card-content">
-                        <span class="card-tag">Послуги</span>
-                        <span class="card-title">Збори команд</span>
+                        <span class="card-tag" data-i18n="nav_services">Послуги</span>
+                        <span class="card-title" data-i18n="idx_card_camps">Збори команд</span>
                     </div>
                     <span class="hero_section_card_link_image">
                         <img src="images/ci_external-link.png" alt="">
@@ -103,17 +103,17 @@
         <section class="court_types_section">
             <div class="сourt_types_section_first">
                 <img src="images/tennis_courts_1.png" alt="7 літніх ґрунтових кортів для тенісу">
-                <h3>7 літніх ґрунтових кортів</h3>
+                <h3 data-i18n="idx_court_1">7 літніх ґрунтових кортів</h3>
             </div>
 
             <div class="court_types_section_second">
                 <img src="images/tennis_courts_2.png" alt="Закритий зал з покриттям Штучна трава">
-                <h3>Зал з покриттям "Штучна трава"</h3>
+                <h3 data-i18n="idx_court_2">Зал з покриттям "Штучна трава"</h3>
             </div>
 
             <div class="court_types_section_third">
                 <img src="images/tennis_courts_3.png" alt="Закритий зал з покриттям Хард">
-                <h3>Зал з покриттям "Хард"</h3>
+                <h3 data-i18n="idx_court_3">Зал з покриттям "Хард"</h3>
             </div>
         </section>
 
@@ -124,26 +124,26 @@
             </div>
             
             <div class="about-content">
-                <h2>Спортивний клуб</h2>
-                <p>
+                <h2 data-i18n="idx_about_title">Спортивний клуб</h2>
+                <p data-i18n="idx_about_desc">
                     Ми не просто навчаємо грі, а формуємо любов і повагу до тенісу, роблячи тренування цікавими й результативними. У нашому клубі працюють досвідчені професійні тенісисти та майстри спорту, готові навчити навіть тих, хто вперше бере ракетку в руки.
                 </p>
 
-                <h3>Наші переваги:</h3>
+                <h3 data-i18n="idx_adv_title">Наші переваги:</h3>
                 <ul>
-                    <li>Різноманітність покриттів: 3 типи кортів (ґрунтові, закриті та штучна трава).</li>
-                    <li>Всесезонність: наявність критих кортів для комфортної гри у будь-яку пору року.</li>
-                    <li>Зручне онлайн-бронювання: швидкий вибір корта та часу на сайті.</li>
-                    <li>Професійні тренери: індивідуальні та групові програми.</li>
-                    <li>Гнучка система тарифів: разові відвідування та вигідні абонементи.</li>
-                    <li>Розвинена інфраструктура: прокат якісного інвентарю, роздягальні та зони відпочинку.</li>
+                    <li data-i18n="idx_adv_1">Різноманітність покриттів: 3 типи кортів (ґрунтові, закриті та штучна трава).</li>
+                    <li data-i18n="idx_adv_2">Всесезонність: наявність критих кортів для комфортної гри у будь-яку пору року.</li>
+                    <li data-i18n="idx_adv_3">Зручне онлайн-бронювання: швидкий вибір корта та часу на сайті.</li>
+                    <li data-i18n="idx_adv_4">Професійні тренери: індивідуальні та групові програми.</li>
+                    <li data-i18n="idx_adv_5">Гнучка система тарифів: разові відвідування та вигідні абонементи.</li>
+                    <li data-i18n="idx_adv_6">Розвинена інфраструктура: прокат якісного інвентарю, роздягальні та зони відпочинку.</li>
                 </ul>
             </div>
         </section>
 
         <!-- Секція "Тренери" -->
         <section id="trainers" class="trainers-section">
-            <h2>Тренерський склад</h2>
+            <h2 data-i18n="idx_trainers_title">Тренерський склад</h2>
 
             <div class="trainers-controls">
                 <button type="button" class="carousel-btn prev-btn" aria-label="Попередній тренер">
@@ -158,38 +158,38 @@
                 <div class="trainers-track">
                     <article class="trainer-card">
                         <img src="images/victoria.png" alt="Фото тренера Вікторії Онашко">
-                        <h3>Вікторія Онашко</h3>
-                        <p>Старший тренер. Досвід тренерства — 6 років.</p>
+                        <h3 data-i18n="tr_1_name">Вікторія Онашко</h3>
+                        <p data-i18n="tr_1_desc">Старший тренер. Досвід тренерства — 6 років.</p>
                     </article>
 
                     <article class="trainer-card">
                         <img src="images/petro.png" alt="Фото тренера Петра Коваля">
-                        <h3>Петро Коваль</h3>
-                        <p>Старший тренер.</p>
+                        <h3 data-i18n="tr_2_name">Петро Коваль</h3>
+                        <p data-i18n="tr_2_desc">Старший тренер.</p>
                     </article>
 
                     <article class="trainer-card">
                         <img src="images/victor.png" alt="Фото тренера Віктора Васюка">
-                        <h3>Віктор Васюк</h3>
-                        <p>Молодший тренер. Досвід тренерства — 1 рік.</p>
+                        <h3 data-i18n="tr_3_name">Віктор Васюк</h3>
+                        <p data-i18n="tr_3_desc">Молодший тренер. Досвід тренерства — 1 рік.</p>
                     </article>
 
                     <article class="trainer-card">
                         <img src="images/andry.png" alt="Фото тренера Андрія Малахова">
-                        <h3>Андрій Малахов</h3>
-                        <p>Старший тренер. Досвід тренерства — 7 років.</p>
+                        <h3 data-i18n="tr_4_name">Андрій Малахов</h3>
+                        <p data-i18n="tr_4_desc">Старший тренер. Досвід тренерства — 7 років.</p>
                     </article>
 
                     <article class="trainer-card">
                         <img src="images/iryna.png" alt="Фото організатора турнірів Ірини Коваленко">
-                        <h3>Ірина Коваленко</h3>
-                        <p>Організатор турнірів</p>
+                        <h3 data-i18n="tr_5_name">Ірина Коваленко</h3>
+                        <p data-i18n="tr_5_desc">Організатор турнірів</p>
                     </article>
 
                     <article class="trainer-card">
                         <img src="images/alina.png" alt="Фото тренера Аліни Вербової">
-                        <h3>Аліна Вербова</h3>
-                        <p>Тренер для дитячої групи. Досвід у тренерстві дитячих груп.</p>
+                        <h3 data-i18n="tr_6_name">Аліна Вербова</h3>
+                        <p data-i18n="tr_6_desc">Тренер для дитячої групи. Досвід у тренерстві дитячих груп.</p>
                     </article>
                 </div>
             </div>
@@ -199,33 +199,33 @@
         <section id="services" class="pricing-services-section">
             
             <div class="pricing-block">
-                <h2>Ціни і абонементи</h2>
+                <h2 data-i18n="idx_pricing_title">Ціни і абонементи</h2>
 
                 <div class="accordion-list">
                     <details class="accordion-item">
                         <summary class="accordion-header">
-                            <span>Ціни на послуги</span>
+                            <span data-i18n="acc_prices_title">Ціни на послуги</span>
                             <img src="images/arrow1_trainers.png" alt="" class="arrow-icon">
                         </summary>
                         <div class="accordion-content">
-                            <p>Оренда ґрунтового корту — 500 грн/год</p>
-                            <p>Оренда корту з покриттям "Хард" — 600 грн/год</p>
-                            <p>Оренда трав'яного корту — 700 грн/год</p>
-                            <button type="button" class="btn-primary-purple" popovertarget="booking-modal-step1">Оренда кортів</button>
+                            <p data-i18n="acc_price_clay">Оренда ґрунтового корту — 500 грн/год</p>
+                            <p data-i18n="acc_price_hard">Оренда корту з покриттям "Хард" — 600 грн/год</p>
+                            <p data-i18n="acc_price_grass">Оренда трав'яного корту — 700 грн/год</p>
+                            <button type="button" class="btn-primary-purple" popovertarget="booking-modal-step1" data-i18n="btn_rent_courts">Оренда кортів</button>
                         </div>
                     </details>
 
                     <details class="accordion-item">
                         <summary class="accordion-header">
-                            <span>Абонементи</span>
+                            <span data-i18n="acc_subs_title">Абонементи</span>
                             <img src="images/arrow1_trainers.png" alt="" class="arrow-icon">
                         </summary>
                         <div class="accordion-content">
-                            <p>Абонемент "Стандарт" (8 занять) — 3600 грн</p>
-                            <p>Абонемент "Безліміт" на місяць — 7000 грн</p>
+                            <p data-i18n="acc_sub_std">Абонемент "Стандарт" (8 занять) — 3600 грн</p>
+                            <p data-i18n="acc_sub_unlim">Абонемент "Безліміт" на місяць — 7000 грн</p>
                             
                             <!-- Кнопка виклику модального вікна абонементу -->
-                            <button type="button" class="btn-primary-purple" popovertarget="subscription-modal-step1">
+                            <button type="button" class="btn-primary-purple" popovertarget="subscription-modal-step1" data-i18n="btn_apply_sub">
                                 Оформлення абонементу
                             </button>
                         </div>
@@ -233,23 +233,23 @@
 
                     <details class="accordion-item">
                         <summary class="accordion-header">
-                            <span>Знижки</span>
+                            <span data-i18n="acc_disc_title">Знижки</span>
                             <img src="images/arrow1_trainers.png" alt="" class="arrow-icon">
                         </summary>
                         <div class="accordion-content">
-                            <p>Студентам та школярам — 15% у ранкові години (до 12:00).</p>
-                            <p>Знижка 10% при оренді від 3-х годин поспіль.</p>
+                            <p data-i18n="acc_disc_1">Студентам та школярам — 15% у ранкові години (до 12:00).</p>
+                            <p data-i18n="acc_disc_2">Знижка 10% при оренді від 3-х годин поспіль.</p>
                         </div>
                     </details>
 
                     <details class="accordion-item">
                         <summary class="accordion-header">
-                            <span>Контакти</span>
+                            <span data-i18n="nav_contacts">Контакти</span>
                             <img src="images/arrow1_trainers.png" alt="" class="arrow-icon">
                         </summary>
                         <div class="accordion-content">
-                            <p>Рецепція: +38 (067) 000-00-00</p>
-                            <p>Адреса: м. Київ, вул. Спортивна, 10</p>
+                            <p data-i18n="acc_cont_phone">Рецепція: +38 (067) 000-00-00</p>
+                            <p data-i18n="acc_cont_addr">Адреса: м. Київ, вул. Спортивна, 10</p>
                         </div>
                     </details>
                 </div>
@@ -257,7 +257,7 @@
 
             <div class="services-block">
                 <div class="services-header">
-                    <h2>Послуги</h2>
+                    <h2 data-i18n="nav_services">Послуги</h2>
                     <div class="services-controls">
                         <button type="button" class="carousel-btn prev-btn" aria-label="Попередній слайд">
                             <img src="images/arrow1_trainers.png" alt="">
@@ -272,22 +272,22 @@
                     <div class="services-track">
                         <button type="button" class="service-card" popovertarget="service-modal">
                             <img src="images/comfort_cafe.png" alt="Затишний інтер'єр кафе">
-                            <span class="service-card-title">Зручне кафе</span>
+                            <span class="service-card-title" data-i18n="srv_cafe">Зручне кафе</span>
                         </button>
 
                         <button type="button" class="service-card" popovertarget="booking-modal-step1">
                             <img src="images/balls.jpg" alt="Тенісні корти клубу">
-                            <span class="service-card-title">Оренда кортів</span>
+                            <span class="service-card-title" data-i18n="btn_rent_courts">Оренда кортів</span>
                         </button>
 
                         <button type="button" class="service-card" popovertarget="subscription-modal-step1">
                             <img src="images/trenerstvo.jpg" alt="Персональне тренування з тенісу">
-                            <span class="service-card-title">Послуги тренера</span>
+                            <span class="service-card-title" data-i18n="srv_trainer">Послуги тренера</span>
                         </button>
 
                         <a href="kids_tennis.html" class="service-card">
                             <img src="images/kids_in_tennis.jpg" alt="Дитяча тенісна секція">
-                            <h3>Дитячий теніс</h3>
+                            <h3 data-i18n="nav_kids">Дитячий теніс</h3>
                         </a>
                     </div>
                 </div>
@@ -300,13 +300,13 @@
         <div class="container footer-container">
             <nav class="footer-nav">
                 <ul>
-                    <li><a href="index.html">Головна</a></li>
-                    <li><a href="about.html">Про клуб</a></li>
-                    <li><a href="#services">Послуги</a></li>
-                    <li><a href="kids_tennis.html">Дитячий теніс</a></li>
-                    <li><a href="news.html">Новини</a></li>
-                    <li><a href="#services">Ціни</a></li>
-                    <li><a href="#contacts">Контакти</a></li>
+                    <li><a href="index.html" data-i18n="nav_home">Головна</a></li>
+                    <li><a href="about.html" data-i18n="nav_about">Про клуб</a></li>
+                    <li><a href="#services" data-i18n="nav_services">Послуги</a></li>
+                    <li><a href="kids_tennis.html" data-i18n="nav_kids">Дитячий теніс</a></li>
+                    <li><a href="news.html" data-i18n="nav_news">Новини</a></li>
+                    <li><a href="#services" data-i18n="nav_prices">Ціни</a></li>
+                    <li><a href="#contacts" data-i18n="nav_contacts">Контакти</a></li>
                 </ul>
             </nav>
 
@@ -319,7 +319,7 @@
                 </a>
             </div>
         </div>
-        <p style="text-align: center; margin-top: 20px; color: #555555; font-size: 14px;">© 2026 Київський тенісний клуб "Racquet". Всі права захищені.</p>
+        <p style="text-align: center; margin-top: 20px; color: #555555; font-size: 14px;" data-i18n="footer_copyright">© 2026 Київський тенісний клуб "Racquet". Всі права захищені.</p>
     </footer>
 
 <!-- Модальні вікна бронювання -->
@@ -327,45 +327,45 @@
     <div id="booking-modal-step1" popover class="modal-window">
         <button type="button" class="modal-close-btn" popovertarget="booking-modal-step1" popovertargetaction="hide" aria-label="Закрити вікно">&times;</button>
 
-        <h2>Оренда корту</h2>
+        <h2 data-i18n="idx_card_rent">Оренда корту</h2>
 
         <form id="booking-form-step1" class="booking-form" novalidate>
             <div class="form-step step-1">
                 <p>
-                    <label for="fullname">ПІБ</label><br>
-                    <input type="text" id="fullname" name="fullname" placeholder="Ваше прізвище та ім'я" required>
+                    <label for="fullname" data-i18n="lbl_fullname">ПІБ</label><br>
+                    <input type="text" id="fullname" name="fullname" placeholder="Ваше прізвище та ім'я" data-i18n-placeholder="ph_fullname" required>
                 </p>
 
                 <p>
-                    <label for="phone">Номер телефону</label><br>
+                    <label for="phone" data-i18n="lbl_phone">Номер телефону</label><br>
                     <input type="tel" id="phone" name="phone" placeholder="+380..." required>
                 </p>
 
                 <p>
-                    <label for="email">Пошта</label><br>
+                    <label for="email" data-i18n="lbl_email">Пошта</label><br>
                     <input type="email" id="email" name="email" placeholder="example@mail.com" required>
                 </p>
 
                 <p>
-                    <label>Оберіть тип корту:</label><br>
+                    <label data-i18n="lbl_court_type">Оберіть тип корту:</label><br>
                     <select name="court_type" required>
-                        <option value="" disabled selected>Оберіть тип корту</option>
-                        <option value="clay">Ґрунт</option>
-                        <option value="grass">Трава</option>
-                        <option value="hard">Хард</option>
+                        <option value="" disabled selected data-i18n="opt_court_default">Оберіть тип корту</option>
+                        <option value="clay" data-i18n="court_clay">Ґрунт</option>
+                        <option value="grass" data-i18n="court_grass">Трава</option>
+                        <option value="hard" data-i18n="court_hard">Хард</option>
                     </select>
                 </p>
 
                 <p>
                     <label>
                         <input type="checkbox" name="need_trainer" value="yes">
-                        Потрібен тренер?
+                        <span data-i18n="lbl_need_trainer">Потрібен тренер?</span>
                     </label><br>
-                    <small>*Під час уточнення броні питання буде обговорено детальніше</small>
+                    <small data-i18n="hint_trainer">*Під час уточнення броні питання буде обговорено детальніше</small>
                 </p>
 
                 <p>
-                    <button type="submit" class="btn-next">Далі</button>
+                    <button type="submit" class="btn-next" data-i18n="btn_next">Далі</button>
                 </p>
             </div>
         </form>
@@ -375,19 +375,19 @@
     <div id="booking-modal-step2" popover class="modal-window">
         <button type="button" class="modal-close-btn" popovertarget="booking-modal-step2" popovertargetaction="hide" aria-label="Закрити вікно">&times;</button>
 
-        <h2>Оренда корту — Крок 2</h2>
+        <h2 data-i18n="modal_rent_step2">Оренда корту — Крок 2</h2>
 
         <form id="booking-form-step2" class="booking-form" novalidate>
             <div class="form-step step-2">
                 <p>
-                    <label for="booking-date">Оберіть день:</label><br>
+                    <label for="booking-date" data-i18n="lbl_select_day">Оберіть день:</label><br>
                     <input type="date" id="booking-date" name="booking_date" value="2026-11-03" required>
                 </p>
 
                 <p>
-                    <label for="booking-time">Оберіть час:</label><br>
+                    <label for="booking-time" data-i18n="lbl_select_time">Оберіть час:</label><br>
                     <select id="booking-time" name="booking_time" required>
-                        <option value="" disabled selected>Оберіть час</option>
+                        <option value="" disabled selected data-i18n="opt_time_default">Оберіть час</option>
                         <option value="09:00">09:00</option>
                         <option value="10:00">10:00</option>
                         <option value="11:00">11:00</option>
@@ -398,13 +398,13 @@
                 </p>
 
                 <p class="price-summary">
-                    Разом до сплати: <strong>500 гривень</strong><br>
-                    <small>*оплата після тренування</small>
+                    <span data-i18n="lbl_total_pay">Разом до сплати:</span> <strong data-i18n="lbl_total_amount">500 гривень</strong><br>
+                    <small data-i18n="hint_pay_after">*оплата після тренування</small>
                 </p>
 
                 <p>
-                    <button type="button" class="btn-back" popovertarget="booking-modal-step2" popovertargetaction="hide">Назад</button>
-                    <button type="submit" class="btn-submit">Підтвердити</button>
+                    <button type="button" class="btn-back" popovertarget="booking-modal-step2" popovertargetaction="hide" data-i18n="btn_back">Назад</button>
+                    <button type="submit" class="btn-submit" data-i18n="btn_confirm">Підтвердити</button>
                 </p>
             </div>
         </form>
@@ -414,12 +414,12 @@
     <div id="booking-modal-step3" popover class="modal-window">
         <button type="button" class="modal-close-btn" popovertarget="booking-modal-step3" popovertargetaction="hide" aria-label="Закрити вікно">&times;</button>
 
-        <h2>Оренда корту</h2>
+        <h2 data-i18n="idx_card_rent">Оренда корту</h2>
 
         <div class="form-step step-3-success">
-            <p class="success-message">Дякую! Ми вам перезвонимо для підтвердження броні!</p>
+            <p class="success-message" data-i18n="success_booking">Дякую! Ми вам перезвонимо для підтвердження броні!</p>
             <p>
-                <button type="button" class="btn-success" popovertarget="booking-modal-step3" popovertargetaction="hide">Супер!</button>
+                <button type="button" class="btn-success" popovertarget="booking-modal-step3" popovertargetaction="hide" data-i18n="btn_great">Супер!</button>
             </p>
         </div>
     </div>
@@ -428,46 +428,46 @@
     <div id="subscription-modal-step1" popover class="modal-window subscription-modal-window">
         <button type="button" class="modal-close-btn" popovertarget="subscription-modal-step1" popovertargetaction="hide" aria-label="Закрити вікно">&times;</button>
 
-        <h2>Оформлення абонементу</h2>
+        <h2 data-i18n="btn_apply_sub">Оформлення абонементу</h2>
 
         <form id="subscription-form" class="subscription-form" novalidate>
             <div class="form-step step-1">
-                <p class="modal-subtitle">Залиште заявку, і ми передзвонимо для вибору картки членства</p>
+                <p class="modal-subtitle" data-i18n="sub_modal_subtitle">Залиште заявку, і ми передзвонимо для вибору картки членства</p>
 
                 <p>
-                    <label for="sub-fullname">ПІБ</label><br>
-                    <input type="text" id="sub-fullname" name="fullname" placeholder="Ваше прізвище та ім'я" required>
+                    <label for="sub-fullname" data-i18n="lbl_fullname">ПІБ</label><br>
+                    <input type="text" id="sub-fullname" name="fullname" placeholder="Ваше прізвище та ім'я" data-i18n-placeholder="ph_fullname" required>
                 </p>
 
                 <p>
-                    <label for="sub-phone">Номер телефону</label><br>
+                    <label for="sub-phone" data-i18n="lbl_phone">Номер телефону</label><br>
                     <input type="tel" id="sub-phone" name="phone" placeholder="+380..." required>
                 </p>
 
                 <p>
-                    <label for="sub-email">Пошта</label><br>
+                    <label for="sub-email" data-i18n="lbl_email">Пошта</label><br>
                     <input type="email" id="sub-email" name="email" placeholder="example@mail.com" required>
                 </p>
 
                 <p>
-                    <label for="sub-type">Оберіть абонемент</label><br>
+                    <label for="sub-type" data-i18n="lbl_select_sub">Оберіть абонемент</label><br>
                     <select id="sub-type" name="subscription_type" required>
-                        <option value="" disabled selected>Оберіть картку членства</option>
-                        <option value="standard">Стандарт (8 занять)</option>
-                        <option value="unlimited">Безліміт</option>
-                        <option value="kids">Дитячий абонемент</option>
+                        <option value="" disabled selected data-i18n="opt_sub_default">Оберіть картку членства</option>
+                        <option value="standard" data-i18n="sub_standard">Стандарт (8 занять)</option>
+                        <option value="unlimited" data-i18n="sub_unlimited">Безліміт</option>
+                        <option value="kids" data-i18n="sub_kids">Дитячий абонемент</option>
                     </select>
                 </p>
 
                 <p>
-                    <label>Коли зручно вам подзвонити?</label><br>
-                    <label><input type="radio" name="call_time" value="anytime" checked> Будь-коли</label><br>
-                    <label><input type="radio" name="call_time" value="evening"> Ввечері</label><br>
-                    <label><input type="radio" name="call_time" value="morning"> Уранці</label>
+                    <label data-i18n="lbl_call_time">Коли зручно вам подзвонити?</label><br>
+                    <label><input type="radio" name="call_time" value="anytime" checked> <span data-i18n="call_anytime">Будь-коли</span></label><br>
+                    <label><input type="radio" name="call_time" value="evening"> <span data-i18n="call_evening">Ввечері</span></label><br>
+                    <label><input type="radio" name="call_time" value="morning"> <span data-i18n="call_morning">Уранці</span></label>
                 </p>
 
                 <p>
-                    <button type="submit" class="btn-submit">Оформити заявку</button>
+                    <button type="submit" class="btn-submit" data-i18n="btn_submit_request">Оформити заявку</button>
                 </p>
             </div>
         </form>
@@ -477,12 +477,12 @@
     <div id="subscription-modal-step2" popover class="modal-window subscription-modal-window">
         <button type="button" class="modal-close-btn" popovertarget="subscription-modal-step2" popovertargetaction="hide" aria-label="Закрити вікно">&times;</button>
 
-        <h2>Оформлення абонементу</h2>
+        <h2 data-i18n="btn_apply_sub">Оформлення абонементу</h2>
 
         <div class="form-step step-2-success">
-            <p class="success-message">Дякую! Ми вам передзвонимо щодо деталей абонементу!</p>
+            <p class="success-message" data-i18n="success_sub">Дякую! Ми вам передзвонимо щодо деталей абонементу!</p>
             <p>
-                <button type="button" class="btn-success" popovertarget="subscription-modal-step2" popovertargetaction="hide">Супер!</button>
+                <button type="button" class="btn-success" popovertarget="subscription-modal-step2" popovertargetaction="hide" data-i18n="btn_great">Супер!</button>
             </p>
         </div>
     </div>
@@ -493,8 +493,8 @@
 
         <div class="service-modal-content">
             <p><img id="service-modal-img" src="images/comfort_cafe.png" alt="Затишне кафе"></p>
-            <h2>Затишне кафе Racquet Club</h2>
-            <p>
+            <h2 data-i18n="cafe_modal_title">Затишне кафе Racquet Club</h2>
+            <p data-i18n="cafe_modal_desc">
                 На території нашого клубу працює комфортне кафе, де ви можете відпочити після інтенсивного тренування, скуштувати корисні спортивні напої, свіжу каву або перекусити.
             </p>
         </div>
