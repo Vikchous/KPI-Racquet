@@ -20,27 +20,27 @@
 
             <nav class="main-nav">
                <ul>
-                   <li><a href="index.html">Головна</a></li>
-                   <li><a href="about.html">Про клуб</a></li>
-                   <li><a href="kids_tennis.html">Дитячий теніс</a></li>
-                   <li><a href="index.html#services">Послуги</a></li>
-                   <li><a href="news.html">Новини</a></li>
-                   <li><a href="index.html#services">Ціни</a></li>
-                   <li><a href="index.html#contacts">Контакти</a></li>
+                   <li><a href="index.html" data-i18n="nav_home">Головна</a></li>
+                   <li><a href="about.html" data-i18n="nav_about">Про клуб</a></li>
+                   <li><a href="kids_tennis.html" data-i18n="nav_kids">Дитячий теніс</a></li>
+                   <li><a href="index.html#services" data-i18n="nav_services">Послуги</a></li>
+                   <li><a href="news.html" data-i18n="nav_news">Новини</a></li>
+                   <li><a href="index.html#services" data-i18n="nav_prices">Ціни</a></li>
+                   <li><a href="index.html#contacts" data-i18n="nav_contacts">Контакти</a></li>
                </ul>
             </nav>
 
             <div class="header-actions">
                 <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Змінити тему">
                     <span class="theme-toggle-icon" aria-hidden="true">☾</span>
-                    <span class="theme-toggle-text">Змінити тему</span>
+                    <span class="theme-toggle-text" data-i18n="theme_btn_text">Змінити тему</span>
                 </button>
                 <ul class="lang-switcher">
-                    <li class="lang-item active">
-                        <span lang="uk" aria-current="true">UA</span>
+                    <li class="lang-item active" data-lang="uk">
+                        <a href="#uk" lang="uk" aria-current="true">UA</a>
                     </li>
-                    <li class="lang-item">
-                        <a href="/en/" lang="en">EN</a>
+                    <li class="lang-item" data-lang="en">
+                        <a href="#en" lang="en">EN</a>
                     </li>
                 </ul>
                 <div class="header-socials">
@@ -66,18 +66,20 @@
                 <div class="info-card-beige admin-login-card" style="max-width: 450px; margin: 0 auto;">
                     <h3>Авторизація</h3>
                     
-                    <form action="/admin/login" method="POST" class="admin-form">
+                    <form id="admin-login-form" class="admin-form" novalidate>
                         <p>
                             <label for="admin-login">Логін або Email</label><br>
-                            <input type="text" id="admin-login" name="login" placeholder="admin@racquet.com" required>
+                            <input type="text" id="admin-login" name="login" placeholder="admin" required autocomplete="username">
                         </p>
 
                         <p>
                             <label for="admin-password">Пароль</label><br>
-                            <input type="password" id="admin-password" name="password" placeholder="••••••••" required>
+                            <input type="password" id="admin-password" name="password" placeholder="••••••••" required autocomplete="current-password">
                         </p>
 
-                        <p style="margin-top: 20px;">
+                        <p id="admin-login-error" style="color: #d93025; font-size: 14px; min-height: 20px; margin: 8px 0 0;"></p>
+
+                        <p style="margin-top: 12px;">
                             <button type="submit" class="btn-primary-purple" style="width: 100%;">
                                 Увійти
                             </button>
@@ -92,13 +94,13 @@
         <div class="container footer-container">
             <nav class="footer-nav">
                <ul>
-                    <li><a href="index.html">Головна</a></li>
-                    <li><a href="about.html">Про клуб</a></li>
-                    <li><a href="kids_tennis.html">Дитячий теніс</a></li>
-                    <li><a href="index.html#services">Послуги</a></li>
-                    <li><a href="news.html">Новини</a></li>
-                    <li><a href="index.html#services">Ціни</a></li>
-                    <li><a href="index.html#contacts">Контакти</a></li>
+                    <li><a href="index.html" data-i18n="nav_home">Головна</a></li>
+                    <li><a href="about.html" data-i18n="nav_about">Про клуб</a></li>
+                    <li><a href="kids_tennis.html" data-i18n="nav_kids">Дитячий теніс</a></li>
+                    <li><a href="index.html#services" data-i18n="nav_services">Послуги</a></li>
+                    <li><a href="news.html" data-i18n="nav_news">Новини</a></li>
+                    <li><a href="index.html#services" data-i18n="nav_prices">Ціни</a></li>
+                    <li><a href="index.html#contacts" data-i18n="nav_contacts">Контакти</a></li>
                 </ul>
             </nav>
 
