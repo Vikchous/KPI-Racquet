@@ -13,11 +13,6 @@
             <a href="index.html" class="logo">
                 <img src="images/logo_1.png" alt="Логотип Racquet Club">
             </a>
-           
-  <button type="button" id="admin-logout-btn" class="btn-danger btn-sm" data-i18n="btn_logout">
-    Вийти
-  </button>
-</div>
 
             <!-- Бургер-меню (мобільна та планшетна версія) -->
             <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Відкрити меню навігації">
@@ -33,9 +28,15 @@
             <div class="header-actions">
                 <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Змінити тему">
                     <span class="theme-toggle-icon" aria-hidden="true">☾</span>
-                    <span class="theme-toggle-text">Змінити тему</span>
+                    <span class="theme-toggle-text" data-i18n="theme_btn_text">Змінити тему</span>
                 </button>
-                <a href="admin_login.html" class="btn-primary-purple btn-logout">Вийти</a>
+                <span class="admin-user-greeting" style="color: #ffffff; font-size: 14px; white-space: nowrap;">
+                    <span data-i18n="admin_greeting">Адміністратор:</span>
+                    <strong id="admin-username-display">admin</strong>
+                </span>
+                <button type="button" id="admin-logout-btn" class="btn-primary-purple btn-logout" data-i18n="btn_logout">
+                    Вийти
+                </button>
             </div>
         </div>
     </header>
