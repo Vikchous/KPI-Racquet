@@ -23,6 +23,8 @@ const I18N_DICT = {
     btn_hide: 'Приховати',
     btn_show_all: 'Показати всі',
     btn_collapse: 'Згорнути',
+    admin_greeting: 'Адміністратор:',
+    btn_logout: 'Вийти',
 
     // Динамічні JS-елементи
     club_schedule: 'Графік роботи клубу «Racquet»: щодня з 08:00 до 21:00 (без вихідних).',
@@ -581,6 +583,8 @@ const I18N_DICT = {
     news_6_title: 'Night Tennis Tournament',
     news_6_p1: 'A special format for night sports enthusiasts! Join our friendly tournament with great music, refreshing drinks, and tennis until dawn.',
     news_6_p2: 'The tournament kicks off at 22:00. Expect an atmospheric evening, a live DJ set, and gifts for every participant.',
+    admin_greeting: 'Admin:',
+    btn_logout: 'Log out',
   },
 };
 
@@ -918,10 +922,8 @@ function initFormsValidation() {
     return isValid;
   }
 
-  /**
- * Авторизація та захист адмін-панелі
- */
-const ADMIN_AUTH_KEY = 'racquet_admin_auth';
+ const ADMIN_AUTH_KEY = 'racquet_admin_auth';
+const ADMIN_USER_KEY = 'racquet_admin_user';
 const ADMIN_LOGIN = 'admin';
 const ADMIN_PASS = 'admin123';
 
@@ -929,7 +931,6 @@ function initAdminAuth() {
   // 1. Обробка форми входу на admin_login.html
   const loginForm = document.getElementById('admin-login-form');
   if (loginForm) {
-    // Якщо вже авторизований — одразу перенаправляємо в панель
     if (sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true') {
       window.location.href = 'admin_dashboard.html';
       return;
@@ -951,6 +952,7 @@ function initAdminAuth() {
 
       if (enteredLogin === ADMIN_LOGIN && enteredPass === ADMIN_PASS) {
         sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
+        sessionStorage.setItem(ADMIN_USER_KEY, enteredLogin);
         window.location.href = 'admin_dashboard.html';
       } else {
         if (loginInput) loginInput.classList.add('input-error');
@@ -965,7 +967,7 @@ function initAdminAuth() {
     });
   }
 
-  // 2. Захист сторінки admin_dashboard.html від неавторизованого входу
+  // 2. Захист сторінки admin_dashboard.html
   const isDashboard =
     window.location.pathname.includes('admin_dashboard') ||
     document.getElementById('bookings-table-body');
@@ -975,11 +977,19 @@ function initAdminAuth() {
     return;
   }
 
-  // 3. Кнопка «Вийти» в адмін-панелі
+  // 3. Відображення імені адміністратора
+  const usernameDisplay = document.getElementById('admin-username-display');
+  if (usernameDisplay) {
+    const savedUser = sessionStorage.getItem(ADMIN_USER_KEY) || ADMIN_LOGIN;
+    usernameDisplay.textContent = savedUser;
+  }
+
+  // 4. Кнопка «Вийти»
   const logoutBtn = document.getElementById('admin-logout-btn');
   if (logoutBtn) {
     logoutBtn.addEventListener('click', () => {
       sessionStorage.removeItem(ADMIN_AUTH_KEY);
+      sessionStorage.removeItem(ADMIN_USER_KEY);
       window.location.href = 'admin_login.html';
     });
   }
