@@ -938,6 +938,16 @@ function initFormsValidation() {
     if (oldError) oldError.remove();
   }
 
+  // Знімаємо червону рамку, як тільки користувач починає виправляти поле
+  document.querySelectorAll('form input, form select, form textarea').forEach((field) => {
+    const eventName = field.tagName === 'SELECT' || field.type === 'date' ? 'change' : 'input';
+    field.addEventListener(eventName, () => {
+      if (field.classList.contains('input-error')) {
+        clearError(field);
+      }
+    });
+  });
+
   function validateCommonFields(form) {
     let isValid = true;
 
@@ -1521,6 +1531,7 @@ function initBurgerAutoClose() {
     navToggle.checked = false;
   });
 }
+
 /**
  * Управління новинами: публікація та видалення в адмін-панелі + вивід на news.html
  */
@@ -1753,20 +1764,37 @@ function initNewsManagement() {
       event.preventDefault();
 
       const statusEl = document.getElementById('admin-news-status');
-      const title = adminNewsForm.querySelector('#news-title').value.trim();
-      const date = adminNewsForm.querySelector('#news-date').value;
-      const excerpt = adminNewsForm.querySelector('#news-excerpt').value.trim();
-      const fullText = adminNewsForm.querySelector('#news-full').value.trim();
+      const titleInput = adminNewsForm.querySelector('#news-title');
+      const dateInputEl = adminNewsForm.querySelector('#news-date');
+      const excerptInput = adminNewsForm.querySelector('#news-excerpt');
+      const fullTextInput = adminNewsForm.querySelector('#news-full');
       const fileInput = adminNewsForm.querySelector('#news-image');
-      const file = fileInput?.files?.[0] || null;
 
-      if (!title || !date || !excerpt || !fullText) {
+      const requiredFields = [titleInput, dateInputEl, excerptInput, fullTextInput];
+      let hasEmpty = false;
+
+      requiredFields.forEach((field) => {
+        if (!field) return;
+        field.classList.remove('input-error');
+        if (!field.value.trim()) {
+          field.classList.add('input-error');
+          hasEmpty = true;
+        }
+      });
+
+      if (hasEmpty) {
         if (statusEl) {
           statusEl.style.color = '#d93025';
           statusEl.textContent = 'Будь ласка, заповніть заголовок, дату, анонс та повний текст.';
         }
         return;
       }
+
+      const title = titleInput.value.trim();
+      const date = dateInputEl.value;
+      const excerpt = excerptInput.value.trim();
+      const fullText = fullTextInput.value.trim();
+      const file = fileInput?.files?.[0] || null;
 
       try {
         const imageDataUrl = await compressImageToDataUrl(file);
