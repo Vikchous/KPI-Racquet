@@ -862,3 +862,21 @@ figcaption,
     text-decoration-thickness: 2px;
     text-underline-offset: 6px;
 }
+
+/* Подсветка полей формы с ошибкой валидации */
+input.input-error,
+select.input-error,
+textarea.input-error {
+    border: 2px solid #d93025 !important;
+    background-color: #fff6f5 !important;
+    box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.18) !important;
+    outline: none;
+}
+
+body.dark-theme input.input-error,
+body.dark-theme select.input-error,
+body.dark-theme textarea.input-error {
+    border-color: #ff6b6b !important;
+    background-color: rgba(217, 48, 37, 0.15) !important;
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.25) !important;
+}
